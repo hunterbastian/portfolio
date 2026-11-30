@@ -8,3 +8,12 @@ export const cardsFont = Inter({
   adjustFontFallback: false,
   fallback: ['Helvetica Neue', 'Arial', 'sans-serif'],
 })
+
+/** Heavy Inter for the home name. A metric fallback keeps the swap from shifting layout. */
+export const cardsDisplayFont = Inter({
+  subsets: ['latin'],
+  weight: '800',
+  display: 'swap',
+  adjustFontFallback: true,
+  fallback: ['Arial', 'Helvetica', 'sans-serif'],
+})

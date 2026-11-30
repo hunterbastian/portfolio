@@ -47,10 +47,6 @@
     max(20px, env(safe-area-inset-left));
 }
 
-.cards-home {
-  min-height: 100dvh;
-}
-
 .cards-header {
   display: flex;
   align-items: flex-start;
@@ -121,14 +117,6 @@
   visibility: hidden;
 }
 
-.cards-home-hero {
-  display: flex;
-  flex: 1 0 auto;
-  align-items: center;
-  justify-content: center;
-  padding-block: 64px;
-}
-
 /*
  * Kuronuri 10 regular, Latin and Latin Extended only.
  * Copyright 2026 lihbr. SIL Open Font License 1.1.
@@ -152,26 +140,163 @@
   unicode-range: U+0, U+d, U+20-7e, U+a0-ff, U+131, U+152-153, U+2bb, U+2c6, U+2da, U+2dc, U+2002-2003, U+2009-200b, U+2010-2016, U+2018-2022, U+2025-2027, U+2030, U+2032-2033, U+2035, U+2039-203c, U+2042, U+2044, U+2047-2049, U+2051, U+20ac, U+2122, U+2190-2199, U+21d0-21d9, U+2212, U+2215;
 }
 
-.cards-home-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 28px;
-  max-width: 34rem;
+@font-face {
+  font-family: "Kuronuri 10 Fallback";
+  src: local("Times New Roman"), local("Times");
+  size-adjust: 100%;
+  ascent-override: 75%;
+  descent-override: 25%;
+  line-gap-override: 0%;
 }
 
-.cards-bio {
+.minimal-home {
+  --accent: #da482f;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .minimal-home {
+    animation: minimal-home-fade 200ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+}
+
+@keyframes minimal-home-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.minimal-frame {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100dvh;
+  overflow: clip;
+  padding:
+    max(24px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+}
+
+.minimal-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.minimal-col {
+  min-width: 0;
+}
+
+.minimal-kicker {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-caps: all-small-caps;
+  font-feature-settings: "c2sc", "smcp";
+  letter-spacing: 0.16em;
+  line-height: 1;
+}
+
+.minimal-links {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.minimal-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--fg);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase !important;
+  white-space: nowrap;
+}
+
+.minimal-link:hover {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+}
+
+.minimal-link:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+.minimal-col-end {
+  text-align: right;
+}
+
+.minimal-col-end .minimal-kicker {
+  justify-content: flex-end;
+}
+
+.minimal-col-end .minimal-links {
+  align-items: flex-end;
+}
+
+.minimal-caption-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 20px;
+  margin-top: 8px;
+}
+
+.minimal-caption {
+  margin: 0;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase !important;
+}
+
+.minimal-home .cards-clock {
+  min-width: 11.5ch;
+  min-height: 44px;
+  color: var(--fg-muted);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.minimal-home .cards-clock-colon {
+  animation: none;
+}
+
+.minimal-bio {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  max-width: none;
-  text-align: left;
+  max-width: 34rem;
+  margin-top: 28px;
 }
 
-.cards-bio p {
-  font-family: "Kuronuri 10", "Iowan Old Style", Palatino, "Palatino Linotype", "Times New Roman", serif;
+.minimal-bio p {
+  margin: 0;
+  color: var(--fg-muted);
+  font-family: "Kuronuri 10", "Kuronuri 10 Fallback", "Times New Roman", Times, serif;
   font-size: 15px;
-  font-style: normal;
   font-weight: 400;
   font-synthesis: none;
   letter-spacing: 0;
@@ -181,42 +306,36 @@
   text-wrap: pretty;
 }
 
-.cards-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  column-gap: 22px;
-  row-gap: 2px;
+.minimal-mark {
+  container-type: inline-size;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 16px;
 }
 
-.cards-text-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--fg);
-  font-size: 13px;
-  font-weight: 500;
-  font-variant-caps: all-small-caps;
-  font-feature-settings: "c2sc", "smcp";
-  letter-spacing: 0.14em;
-  line-height: 1;
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.32em;
-  transition: color 150ms var(--ease-tactile), transform 120ms var(--ease-tactile);
+.minimal-word {
+  width: fit-content;
+  max-width: 100%;
 }
 
-.cards-text-link:hover {
-  color: var(--fg-muted);
+.minimal-name {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 18vw;
+  font-size: calc(100cqi / 3.06);
+  letter-spacing: -0.07em;
+  line-height: 0.82;
+  white-space: nowrap;
 }
 
-.cards-text-link:active,
-.cards-name-link:active {
-  transform: scale(0.97);
+.minimal-rule {
+  height: 1px;
+  margin-top: 0.08em;
+  background: var(--accent);
 }
 
-.cards-name-link:focus-visible,
-.cards-text-link:focus-visible {
+.cards-name-link:focus-visible {
   outline: 2px solid var(--fg);
   outline-offset: 3px;
 }
@@ -398,10 +517,6 @@ html:has(.cards-root) .email-copy-toast[data-visible='true'] {
       max(40px, env(safe-area-inset-right))
       max(48px, env(safe-area-inset-bottom))
       max(40px, env(safe-area-inset-left));
-  }
-
-  .cards-home-hero {
-    padding-block: 80px;
   }
 }
 
@@ -661,7 +776,6 @@ html:has(.cards-root) .email-copy-toast[data-visible='true'] {
 
 @media (prefers-reduced-motion: reduce) {
   .cards-name-link:active,
-  .cards-text-link:active,
   .cards-cv-action:active,
   .cards-project-card:active {
     transform: none;

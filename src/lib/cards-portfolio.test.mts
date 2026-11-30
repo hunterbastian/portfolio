@@ -13,7 +13,9 @@ import {
   encodePublicSrc,
   getCardsHomeBio,
   getCardsHomeLinks,
+  getMinimalHomeColumns,
   getPortfolioProjectCards,
+  MINIMAL_HOME_ACCENT,
 } from './cards-portfolio.ts'
 
 test('public image paths keep their slashes and encode spaces', () => {
@@ -42,6 +44,22 @@ test('home links keep the current contact row and add projects', () => {
   assert.equal(bio.body, siteConfig.siteDescription)
   assert.equal(bio.hire, SHOWCASE_WEBSITE_PROJECT_LINE)
   assert.equal(bio.body.includes('from first sketch to shipped code'), false)
+})
+
+test('minimal home columns use real links and a readable accent', () => {
+  const columns = getMinimalHomeColumns()
+  assert.deepEqual(columns.map((column) => column.heading), ['01 Work', '02 About', '03 Contact'])
+  assert.deepEqual(columns[0]?.links.map((link) => [link.label, link.href]), [
+    ['Projects', '/projects'],
+    ['Rain', '/projects/rain'],
+    ['Lumo', '/projects/lumo'],
+  ])
+  assert.deepEqual(columns[1]?.links.map((link) => [link.label, link.href]), [['Resume', '/cv']])
+  assert.deepEqual(columns[2]?.links.map((link) => link.label), ['Mail', 'X', 'LinkedIn', 'GitHub'])
+  assert.equal(columns[2]?.links[0]?.href, 'mailto:hunterbastianux@gmail.com')
+  assert.equal(columns[2]?.links[1]?.href, 'https://x.com/thestudioalpine')
+  assert.equal(columns[2]?.align, 'end')
+  assert.equal(MINIMAL_HOME_ACCENT, '#DA482F')
 })
 
 test('gallery frames collapse into one card per project', () => {
@@ -98,8 +116,8 @@ test('cards pages use the tuned dark palette and do not follow the device theme'
   assert.match(css, /font-family: "Kuronuri 10"/)
   assert.match(css, /kuronuri-10-latin-400-normal\.woff2/)
   assert.match(css, /kuronuri-10-latin-ext-400-normal\.woff2/)
-  assert.match(css, /\.cards-bio p \{[^}]*font-size: 15px/)
-  assert.match(css, /\.cards-bio \{[^}]*text-align: left/)
+  assert.match(css, /\.minimal-bio p \{[^}]*font-size: 15px/)
+  assert.match(css, /\.minimal-bio p \{[^}]*text-align: left/)
   assert.equal(css.includes('font-size: 30px'), false)
   assert.ok(layout.includes('dataset.cardsPortfolio="true"'))
   assert.ok(layout.includes('path==="/"||path==="/projects"'))

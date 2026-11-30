@@ -17,7 +17,7 @@ function RouteScene({ children, pathname }: { children: ReactNode; pathname: str
     <m.div
       className="route-scene"
       data-route-scene={pathname}
-      initial={getPageTransitionInitial(isInitialLoad, prefersReducedMotion)}
+      initial={getPageTransitionInitial(isInitialLoad, prefersReducedMotion, pathname)}
       animate={{ opacity: 1, y: 0 }}
       exit={{
         opacity: prefersReducedMotion ? 1 : 0,

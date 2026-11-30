@@ -9,8 +9,13 @@ export function getPageTransitionYOffset(): number {
   return PAGE_ENTRANCE_INITIAL_Y
 }
 
-/** First-load HTML stays visible; navigation gets one gentle entrance. */
-export function getPageTransitionInitial(isInitialLoad: boolean, prefersReducedMotion: boolean) {
+/** First-load HTML stays visible; navigation gets one gentle entrance. Home fades without moving. */
+export function getPageTransitionInitial(
+  isInitialLoad: boolean,
+  prefersReducedMotion: boolean,
+  pathname?: string,
+) {
   if (isInitialLoad || prefersReducedMotion) return false
+  if (pathname === '/') return { opacity: 0 }
   return { opacity: 0, y: PAGE_ENTRANCE_INITIAL_Y }
 }

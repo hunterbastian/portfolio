@@ -15,7 +15,6 @@ import {
   getCardsHomeLinks,
   getMinimalHomeColumns,
   getPortfolioProjectCards,
-  MINIMAL_HOME_ACCENT,
 } from './cards-portfolio.ts'
 
 test('public image paths keep their slashes and encode spaces', () => {
@@ -46,7 +45,7 @@ test('home links keep the current contact row and add projects', () => {
   assert.equal(bio.body.includes('from first sketch to shipped code'), false)
 })
 
-test('minimal home columns use real links and a readable accent', () => {
+test('minimal home columns use real links and stay neutral', () => {
   const columns = getMinimalHomeColumns()
   assert.deepEqual(columns.map((column) => column.heading), ['01 Work', '02 About', '03 Contact'])
   assert.deepEqual(columns[0]?.links.map((link) => [link.label, link.href]), [
@@ -59,7 +58,11 @@ test('minimal home columns use real links and a readable accent', () => {
   assert.equal(columns[2]?.links[0]?.href, 'mailto:hunterbastianux@gmail.com')
   assert.equal(columns[2]?.links[1]?.href, 'https://x.com/thestudioalpine')
   assert.equal(columns[2]?.align, 'end')
-  assert.equal(MINIMAL_HOME_ACCENT, '#DA482F')
+
+  const css = readFileSync(new URL('../app/cards.css', import.meta.url), 'utf8')
+  assert.equal(css.toLowerCase().includes('#da482f'), false)
+  assert.match(css, /\.minimal-name \{[^}]*color: var\(--fg\)/)
+  assert.match(css, /\.minimal-rule \{[^}]*background: var\(--fg\)/)
 })
 
 test('gallery frames collapse into one card per project', () => {

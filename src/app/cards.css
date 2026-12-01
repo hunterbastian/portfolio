@@ -149,10 +149,6 @@
   line-gap-override: 0%;
 }
 
-.minimal-home {
-  --accent: #da482f;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .minimal-home {
     animation: minimal-home-fade 200ms cubic-bezier(0.2, 0, 0, 1) both;
@@ -199,7 +195,7 @@
   align-items: center;
   min-height: 44px;
   margin: 0;
-  color: var(--accent);
+  color: var(--fg);
   font-size: 12px;
   font-weight: 500;
   font-variant-caps: all-small-caps;
@@ -264,7 +260,7 @@
 
 .minimal-caption {
   margin: 0;
-  color: var(--accent);
+  color: var(--fg);
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -320,7 +316,7 @@
 
 .minimal-name {
   margin: 0;
-  color: var(--accent);
+  color: var(--fg);
   font-weight: 800;
   font-size: 18vw;
   font-size: calc(100cqi / 3.06);
@@ -332,7 +328,7 @@
 .minimal-rule {
   height: 1px;
   margin-top: 0.08em;
-  background: var(--accent);
+  background: var(--fg);
 }
 
 .cards-name-link:focus-visible {

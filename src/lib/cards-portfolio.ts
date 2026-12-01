@@ -188,12 +188,6 @@ export function getCardsHomeBio() {
   return getShowcaseBioParts()
 }
 
-/**
- * Warm red-orange for the home page. #D9442B is 4.43:1 on #0E0E0D, short of
- * 4.5:1 for the small headings, so this is the nearest lighter mix that clears it.
- */
-export const MINIMAL_HOME_ACCENT = '#DA482F'
-
 export interface MinimalHomeColumn {
   align: 'start' | 'end'
   heading: string

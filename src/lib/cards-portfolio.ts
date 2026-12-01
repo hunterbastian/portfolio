@@ -1,4 +1,5 @@
-import { creatingLinks } from '../content/homepage.ts'
+import { contactSocialLinks, creatingLinks } from '../content/homepage.ts'
+import { siteMailtoHref } from './site.ts'
 import { studioWork } from '../content/studio-work.ts'
 import { HOME_GRID_PIECES, type HomeGridCategory, type HomeGridPiece } from './home-grid.ts'
 import {
@@ -185,4 +186,42 @@ export function getCardsHomeLinks(): ShowcaseLink[] {
 
 export function getCardsHomeBio() {
   return getShowcaseBioParts()
+}
+
+export interface MinimalHomeColumn {
+  align: 'start' | 'end'
+  heading: string
+  links: ShowcaseLink[]
+}
+
+/** Three columns for the minimal home. About has no page of its own, so that column is the resume. */
+export function getMinimalHomeColumns(): MinimalHomeColumn[] {
+  const social = new Map(contactSocialLinks.map((link) => [link.label, link.href]))
+
+  return [
+    {
+      align: 'start',
+      heading: '01 Work',
+      links: [
+        { external: false, href: '/projects', label: 'Projects' },
+        { external: false, href: '/projects/rain', label: 'Rain' },
+        { external: false, href: '/projects/lumo', label: 'Lumo' },
+      ],
+    },
+    {
+      align: 'start',
+      heading: '02 About',
+      links: [{ external: false, href: '/cv', label: 'Resume' }],
+    },
+    {
+      align: 'end',
+      heading: '03 Contact',
+      links: [
+        { copyOnClick: true, external: true, href: siteMailtoHref, label: 'Mail' },
+        { external: true, href: social.get('X') ?? '', label: 'X' },
+        { external: true, href: social.get('LinkedIn') ?? '', label: 'LinkedIn' },
+        { external: true, href: social.get('GitHub') ?? '', label: 'GitHub' },
+      ].filter((link) => link.href.length > 0),
+    },
+  ]
 }

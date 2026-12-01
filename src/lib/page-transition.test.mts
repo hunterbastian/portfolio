@@ -16,3 +16,8 @@ test('client navigation has one entrance matching the project scroll offset', ()
   assert.deepEqual(getPageTransitionInitial(false, false), { opacity: 0, y: PAGE_ENTRANCE_INITIAL_Y })
   assert.equal(getPageTransitionYOffset(), PAGE_ENTRANCE_INITIAL_Y)
 })
+
+test('the home page fades in without a vertical move', () => {
+  assert.deepEqual(getPageTransitionInitial(false, false, '/'), { opacity: 0 })
+  assert.deepEqual(getPageTransitionInitial(true, false, '/'), false)
+})

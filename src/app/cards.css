@@ -7,7 +7,8 @@
 .cards-root {
   --canvas: #0e0e0d;
   --surface: #1c1c1a;
-  --surface-hover: #242422;
+  --surface-hover: color-mix(in srgb, #edebe6 16%, #1c1c1a);
+  --surface-press: color-mix(in srgb, #0e0e0d 62%, #1c1c1a);
   --subtle: #161614;
   --fg: #edebe6;
   --fg-muted: #8f8d88;
@@ -26,6 +27,7 @@
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .cards-root h1,
@@ -87,8 +89,13 @@
     transform var(--dur-press) var(--ease-tactile);
 }
 
-.cards-name-link:active {
-  transform: scale(0.97);
+.cards-name-link,
+.cards-text-link,
+.cards-cv-action,
+.cards-mini-tile,
+.cards-project-hit {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .cards-role {
@@ -149,9 +156,9 @@
 .cards-home-hero {
   display: flex;
   flex: 1 0 auto;
-  align-items: center;
-  justify-content: center;
-  padding-block: 64px;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding-block: 28px 8px;
 }
 
 /*
@@ -223,6 +230,86 @@
   row-gap: 2px;
 }
 
+.cards-mini-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 12px;
+  width: 100%;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-mini-tile {
+  display: flex;
+  flex-direction: column;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+  user-select: none;
+}
+
+.cards-mini-frame {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--subtle);
+  box-shadow: var(--ds-shadow-sm);
+  transition:
+    background-color var(--dur-hover) var(--ease-tactile),
+    transform var(--dur-press) var(--ease-tactile);
+}
+
+.cards-mini-tile:active .cards-mini-frame {
+  background: var(--surface-press);
+  transform: scale(0.97);
+}
+
+.cards-mini-tile:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+  border-radius: var(--radius);
+}
+
+.cards-mini-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  color: var(--fg-muted);
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-caps: all-small-caps;
+  font-feature-settings: "c2sc", "smcp";
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+}
+
+.cards-mini-label span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cards-mini-year {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.cards-mini-all {
+  align-self: flex-start;
+  margin-top: -8px;
+}
+
+@media (min-width: 800px) {
+  .cards-mini-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
 .cards-text-link {
   display: inline-flex;
   align-items: center;
@@ -243,8 +330,10 @@
 }
 
 .cards-text-link:active,
-.cards-name-link:active {
+.cards-name-link:active,
+.cards-cv-action:active {
   transform: scale(0.97);
+  color: var(--fg-muted);
 }
 
 .cards-name-link:focus-visible,
@@ -298,7 +387,8 @@
 }
 
 .cards-project-card:active {
-  transform: scale(0.99);
+  background: var(--surface-press);
+  transform: scale(0.97);
 }
 
 .cards-project-card:focus-within {
@@ -432,7 +522,7 @@ html:has(.cards-root) .email-copy-toast[data-visible='true'] {
   }
 
   .cards-home-hero {
-    padding-block: 80px;
+    padding-block: 12px 8px;
   }
 }
 
@@ -511,6 +601,7 @@ html:has(.cards-root) .email-copy-toast[data-visible='true'] {
 
 .cards-cv-action:active {
   transform: scale(0.97);
+  color: var(--fg-muted);
 }
 
 .cards-cv-action:focus-visible,
@@ -603,6 +694,20 @@ html:has(.cards-root) .email-copy-toast[data-visible='true'] {
   }
 
   .cards-project-card:hover {
+    background: var(--surface-hover);
+  }
+
+  .cards-mini-tile:hover .cards-mini-frame {
+    background: var(--surface-hover);
+  }
+}
+
+@media (pointer: coarse) {
+  .cards-project-card:active {
+    background: var(--surface-hover);
+  }
+
+  .cards-mini-tile:active .cards-mini-frame {
     background: var(--surface-hover);
   }
 }
@@ -701,14 +806,16 @@ html:has(.cards-root) .email-copy-toast[data-visible='true'] {
   .cards-name-link,
   .cards-text-link,
   .cards-cv-action,
-  .cards-project-card {
+  .cards-project-card,
+  .cards-mini-frame {
     transition: none;
   }
 
   .cards-name-link:active,
   .cards-text-link:active,
   .cards-cv-action:active,
-  .cards-project-card:active {
+  .cards-project-card:active,
+  .cards-mini-tile:active .cards-mini-frame {
     transform: none;
   }
 }

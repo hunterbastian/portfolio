@@ -186,3 +186,12 @@ export function getCardsHomeLinks(): ShowcaseLink[] {
 export function getCardsHomeBio() {
   return getShowcaseBioParts()
 }
+
+/** A short row of real project cards for the home page. The rest stay on /projects. */
+export const HOME_PREVIEW_CARD_COUNT = 6
+
+export function getHomePreviewCards(projects: readonly PortfolioProjectSource[]) {
+  return getPortfolioProjectCards(projects)
+    .filter((card) => Boolean(card.href) && Boolean(card.imageSrc))
+    .slice(0, HOME_PREVIEW_CARD_COUNT)
+}

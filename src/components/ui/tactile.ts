@@ -25,12 +25,12 @@ export const chromePillLabelClassName =
   'chrome-pill-label relative z-10 min-w-0 truncate translate-y-[0.01rem] font-header font-medium tracking-[-0.025em] text-foreground'
 
 export const chromePillIconClassName =
-  'chrome-pill-icon relative z-10 shrink-0 text-foreground transition-transform duration-200 group-hover/chrome:translate-x-0.5 group-hover/chrome:-translate-y-[0.14rem]'
+  'chrome-pill-icon relative z-10 shrink-0 text-foreground'
 
 export const chromePillContactAccentClassName = 'chrome-pill-contact-accent'
 
 export const editorialImageFrameClassName =
-  'relative mt-0.5 h-[44px] w-[44px] shrink-0 overflow-visible rounded-[7px] bg-transparent transition-[transform,filter] duration-300 ease-soft group-hover:-translate-y-[2px] group-hover:scale-[1.018] group-active:translate-y-0 group-active:scale-[0.96] group-active:brightness-[0.98] sm:h-[62px] sm:w-[62px] sm:rounded-[8px]'
+  'relative mt-0.5 h-[44px] w-[44px] shrink-0 overflow-visible rounded-[7px] bg-transparent transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-active:scale-[0.99] sm:h-[62px] sm:w-[62px] sm:rounded-[8px]'
 
 export const editorialImageClassName =
   'object-contain drop-shadow-[0_10px_14px_rgba(15,23,42,0.055)] transition-[filter,transform] duration-500 ease-soft group-hover:scale-[1.035] group-hover:drop-shadow-[0_14px_18px_var(--editorial-accent-shadow)] group-hover:saturate-[1.05] group-hover:contrast-[1.02] group-active:scale-[1.01]'

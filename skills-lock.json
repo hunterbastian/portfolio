@@ -1,0 +1,13 @@
+{
+  "skills": {
+    "tactile-design": {
+      "commit": "30495a2db7cb59a72bacea106118ffeab7af00d9",
+      "computedHash": "23c06c15c538283067534fa2d36d5338c500c4828e9e9615f9660d0fe98a2f13",
+      "installMode": "copy",
+      "skillPath": "skills/tactile-design/SKILL.md",
+      "source": "kosta4a/tactile-design",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

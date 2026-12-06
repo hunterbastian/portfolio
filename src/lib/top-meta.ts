@@ -27,7 +27,7 @@ const TOP_META_MOBILE_MENU_BASE_CLASS =
 const TOP_META_MOBILE_MENU_OPEN_CLASS = 'pointer-events-auto visible translate-y-0 opacity-100'
 const TOP_META_MOBILE_MENU_CLOSED_CLASS = 'pointer-events-none invisible translate-y-1 opacity-0'
 const TOP_META_SUN_BASE_CLASS =
-  'header-sun-shell text-muted-foreground/62 transition-[color,filter,transform] duration-200 ease-soft group-hover/peek:scale-[1.08] group-hover/peek:text-foreground/80 group-hover/peek:brightness-110 group-active:scale-[0.96]'
+  'header-sun-shell text-muted-foreground/62 transition-[color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover/peek:text-foreground group-active:scale-[0.97] motion-reduce:transition-none motion-reduce:transform-none'
 const TOP_META_SUN_BLINK_CLASS = 'animate-hb-sun-blink'
 const TOP_META_NAV_LINK_BASE_CLASS =
   'justify-center rounded-[8px] px-3 text-[0.62rem] font-medium tracking-normal transition-[background-color,color,filter,transform] duration-150 sm:text-[0.7rem]'

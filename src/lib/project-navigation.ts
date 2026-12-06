@@ -40,7 +40,7 @@ export const PROJECT_END_NAV_HEADING_CLASS_NAME =
 export const PROJECT_END_NAV_GRID_CLASS_NAME = 'grid gap-3 sm:grid-cols-2'
 
 export const PROJECT_END_NAV_LINK_CLASS_NAME =
-  'group block touch-manipulation border border-border/70 bg-background/55 p-2.5 shadow-card-subtle transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-[1px] hover:border-foreground/18 hover:shadow-card active:translate-y-0 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary'
+  'group block min-h-11 touch-manipulation border border-border/70 bg-background/55 p-2.5 shadow-card-subtle transition-[border-color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-foreground/18 hover:bg-muted/40 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary'
 
 export const PROJECT_END_NAV_LINK_LAYOUT_CLASS_NAME =
   'grid grid-cols-[4.25rem_1fr] gap-3 sm:grid-cols-[5rem_1fr]'
@@ -48,8 +48,7 @@ export const PROJECT_END_NAV_LINK_LAYOUT_CLASS_NAME =
 export const PROJECT_END_NAV_IMAGE_FRAME_CLASS_NAME =
   'relative aspect-[4/3] overflow-hidden border border-border/60 bg-card'
 
-export const PROJECT_END_NAV_IMAGE_CLASS_NAME =
-  'object-cover transition-transform duration-300 ease-soft group-hover:scale-[1.02]'
+export const PROJECT_END_NAV_IMAGE_CLASS_NAME = 'object-cover'
 
 export const PROJECT_END_NAV_LINK_BODY_CLASS_NAME = 'min-w-0 space-y-1'
 
@@ -60,7 +59,7 @@ export const PROJECT_END_NAV_LABEL_CLASS_NAME =
   'font-mono text-[0.64rem] uppercase tracking-[0.12em] text-muted-foreground/65'
 
 export const PROJECT_END_NAV_ICON_CLASS_NAME =
-  'h-3 w-3 shrink-0 text-muted-foreground transition-[color,transform] duration-200 group-hover:translate-x-0.5 group-hover:text-foreground'
+  'h-3 w-3 shrink-0 text-muted-foreground transition-color duration-150 group-hover:text-foreground'
 
 export const PROJECT_END_NAV_TITLE_CLASS_NAME =
   'truncate font-mono text-[0.88rem] font-medium leading-snug text-foreground sm:text-[0.94rem]'

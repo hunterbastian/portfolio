@@ -1,8 +1,8 @@
 export const BREADCRUMB_PILL_CLASS =
-  'group top-meta-pill inline-flex min-h-[40px] origin-center touch-manipulation items-center gap-2 px-5 py-2.5 font-mono text-[11px] tracking-[0.12em] text-muted-foreground backdrop-blur-xl transition-[color,transform] duration-150 hover:text-foreground active:translate-y-0 active:scale-[0.96]'
+  'group top-meta-pill inline-flex min-h-11 origin-center touch-manipulation items-center gap-2 px-5 py-2.5 font-mono text-[11px] tracking-[0.12em] text-muted-foreground underline decoration-transparent underline-offset-[0.22em] transition-[color,text-decoration-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:text-foreground hover:decoration-current active:scale-[0.97]'
 
 export const BREADCRUMB_ICON_CLASS =
-  'shrink-0 opacity-60 transition-transform duration-200 ease-soft group-hover:-translate-x-1'
+  'shrink-0 opacity-60 transition-opacity duration-150 group-hover:opacity-100'
 
 export const BREADCRUMB_PARENT_LABEL_CLASS = 'text-foreground opacity-90'
 export const BREADCRUMB_SEPARATOR_CLASS = 'text-muted-foreground/30'

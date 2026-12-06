@@ -63,7 +63,7 @@ export interface ProjectDetailRevealScheduleInput<TTimer> {
 }
 
 export const PROJECT_DETAIL_LINK_CLASS =
-  'group inline-flex items-center gap-2 font-inter text-[13px] font-medium text-primary transition-[color,transform] duration-300 ease-soft hover:text-accent hover:-translate-y-[2px]'
+  'group inline-flex min-h-11 items-center gap-2 font-inter text-[13px] font-medium text-primary underline decoration-1 underline-offset-[0.22em] transition-[color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:text-accent active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-current'
 
 export type ProjectDetailLinkKind = 'demo' | 'figjam' | 'github'
 

@@ -13,7 +13,9 @@ import {
   encodePublicSrc,
   getCardsHomeBio,
   getCardsHomeLinks,
+  getHomePreviewCards,
   getPortfolioProjectCards,
+  HOME_PREVIEW_CARD_COUNT,
 } from './cards-portfolio.ts'
 
 test('public image paths keep their slashes and encode spaces', () => {
@@ -42,6 +44,22 @@ test('home links keep the current contact row and add projects', () => {
   assert.equal(bio.body, siteConfig.siteDescription)
   assert.equal(bio.hire, SHOWCASE_WEBSITE_PROJECT_LINE)
   assert.equal(bio.body.includes('from first sketch to shipped code'), false)
+})
+
+test('home preview is a short grid of real project cards', () => {
+  const projects = [...getAllProjects(), ...getArchivedProjects()]
+  const preview = getHomePreviewCards(projects)
+  const full = getPortfolioProjectCards(projects)
+
+  assert.equal(HOME_PREVIEW_CARD_COUNT, 6)
+  assert.equal(preview.length, 6)
+  assert.deepEqual(preview.map((card) => card.id), full.slice(0, 6).map((card) => card.id))
+  for (const card of preview) {
+    assert.ok(card.href)
+    assert.ok(card.imageSrc.startsWith('/'))
+    assert.ok(card.title.length > 0)
+    assert.ok(card.year.length > 0)
+  }
 })
 
 test('gallery frames collapse into one card per project', () => {

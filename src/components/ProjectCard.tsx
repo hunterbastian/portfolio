@@ -62,7 +62,7 @@ function ProjectCardComponent({ slug, frontmatter, index, hideLiveBadge, hideLab
     <div className="relative">
       <Link href={href} onClick={handleTransitionClick} className="group block h-full w-full touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground">
           <div
-            className="project-card relative isolate origin-center overflow-hidden text-card-foreground transition-[transform,box-shadow] duration-[400ms] ease-soft hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.96]"
+            className="project-card relative isolate origin-center overflow-hidden text-card-foreground transition-[background-color,box-shadow,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.99]"
             style={{
               animationDelay: getProjectCardAnimationDelay(index),
             }}

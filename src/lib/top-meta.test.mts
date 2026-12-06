@@ -235,9 +235,10 @@ test('top meta mobile menu disables transitions and translation for reduced moti
 
 test('top meta nav and sun class helpers preserve active and blink states', () => {
   assert.match(getTopMetaSunClassName(false), /header-sun-shell/)
-  assert.match(getTopMetaSunClassName(false), /transition-\[color,filter,transform\]/)
-  assert.match(getTopMetaSunClassName(false), /group-hover\/peek:scale-\[1\.08\]/)
-  assert.match(getTopMetaSunClassName(false), /group-hover\/peek:brightness-110/)
+  assert.match(getTopMetaSunClassName(false), /transition-\[color,transform\]/)
+  assert.match(getTopMetaSunClassName(false), /group-hover\/peek:text-foreground/)
+  assert.match(getTopMetaSunClassName(false), /group-active:scale-\[0\.97\]/)
+  assert.doesNotMatch(getTopMetaSunClassName(false), /brightness|scale-\[1\.08\]/)
   assert.match(getTopMetaSunClassName(false), /text-muted-foreground/)
   assert.doesNotMatch(getTopMetaSunClassName(false), /text-accent|#2f7d73|255,75,0/)
   assert.doesNotMatch(getTopMetaSunClassName(false), /animate-hb-sun-blink/)

@@ -94,7 +94,9 @@ test('project detail link helper preserves optional link order and labels', () =
     },
   ])
   assert.deepEqual(getProjectDetailLinks({}), [])
-  assert.match(PROJECT_DETAIL_LINK_CLASS, /hover:-translate-y-\[2px\]/)
+  assert.match(PROJECT_DETAIL_LINK_CLASS, /underline/)
+  assert.doesNotMatch(PROJECT_DETAIL_LINK_CLASS, /hover:-translate-y/)
+  assert.match(PROJECT_DETAIL_LINK_CLASS, /active:scale-\[0\.97\]/)
 })
 
 test('getProjectDetailItemMotion maps detail stages to opacity and y motion', () => {

@@ -5,7 +5,7 @@ export const PAGE_TRANSITION_TIMING = {
 
 /** Opacity only. A vertical offset would move the page and show up as layout shift. */
 export const PAGE_ENTRANCE_INITIAL_Y = 0
-export const PAGE_FADE_EASE = [0.2, 0, 0, 1] as const
+export const PAGE_FADE_EASE = [0.23, 1, 0.32, 1] as const
 
 export function getPageTransitionYOffset(): number {
   return PAGE_ENTRANCE_INITIAL_Y

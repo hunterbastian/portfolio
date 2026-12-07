@@ -33,7 +33,7 @@ export default function IndexList({ cards }: { cards: readonly IndexCard[] }) {
               <div
                 className="dir-index-row"
                 onMouseEnter={(event) => {
-                  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
+                  if (!window.matchMedia('(min-width: 900px)').matches) return
                   setHoverId(card.id)
                   setPoint(placeThumb(event.clientX, event.clientY))
                 }}

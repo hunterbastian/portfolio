@@ -43,7 +43,9 @@ export default function IndexList({ cards }: { cards: readonly IndexCard[] }) {
                 }}
                 onMouseLeave={() => setHoverId((current) => (current === card.id ? null : current))}
                 onClick={(event) => {
-                  if (!window.matchMedia('(pointer: coarse)').matches) return
+                  const coarse = window.matchMedia('(pointer: coarse)').matches
+                  const narrow = window.matchMedia('(max-width: 800px)').matches
+                  if (!coarse && !narrow) return
                   if ((event.target as HTMLElement).closest('a')) return
                   setOpenId((current) => (current === card.id ? null : card.id))
                 }}

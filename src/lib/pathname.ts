@@ -10,10 +10,10 @@ export function isHomePathname(pathname: string): boolean {
   return normalizeAppPathname(pathname) === '/'
 }
 
-/** Home, the project index, and the resume share the dark Cards shell. */
+/** Home, the project index, the resume, and the private direction previews share the dark Cards shell. */
 export function isCardsPortfolioPath(pathname: string): boolean {
   const path = normalizeAppPathname(pathname).replace(/\/+$/, '') || '/'
-  return path === '/' || path === '/projects' || path === '/cv'
+  return path === '/' || path === '/projects' || path === '/cv' || path.startsWith('/directions/')
 }
 
 export type DocumentShell =
@@ -35,6 +35,7 @@ export function getDocumentShell(pathname: string): DocumentShell {
     path === '/archive' ||
     path === '/logo' ||
     path.startsWith('/projects/') ||
+    path.startsWith('/directions/') ||
     path.startsWith('/tools/')
 
   if (!known) return { kind: 'showcase', extra: 'notFoundShowcase' }

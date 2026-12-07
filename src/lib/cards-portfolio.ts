@@ -195,3 +195,16 @@ export function getHomePreviewCards(projects: readonly PortfolioProjectSource[])
     .filter((card) => Boolean(card.href) && Boolean(card.imageSrc))
     .slice(0, HOME_PREVIEW_CARD_COUNT)
 }
+
+/** Real project cards that can be linked and shown. Direction previews share this list. */
+export function getDirectionProjects(projects: readonly PortfolioProjectSource[]) {
+  return getPortfolioProjectCards(projects).filter(
+    (card): card is PortfolioProjectCard & { href: string } => Boolean(card.href) && Boolean(card.imageSrc),
+  )
+}
+
+export const DIRECTION_STAGE_COUNT = 7
+
+export function getDirectionStage(projects: readonly PortfolioProjectSource[]) {
+  return getDirectionProjects(projects).slice(0, DIRECTION_STAGE_COUNT)
+}

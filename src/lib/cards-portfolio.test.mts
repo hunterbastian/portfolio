@@ -13,6 +13,8 @@ import {
   encodePublicSrc,
   getCardsHomeBio,
   getCardsHomeLinks,
+  DIRECTION_STAGE_COUNT,
+  getDirectionStage,
   getHomePreviewCards,
   getPortfolioProjectCards,
   HOME_PREVIEW_CARD_COUNT,
@@ -59,6 +61,17 @@ test('home preview is a short grid of real project cards', () => {
     assert.ok(card.imageSrc.startsWith('/'))
     assert.ok(card.title.length > 0)
     assert.ok(card.year.length > 0)
+  }
+})
+
+test('direction stage is a short run of real projects', () => {
+  const projects = [...getAllProjects(), ...getArchivedProjects()]
+  const stage = getDirectionStage(projects)
+  assert.equal(DIRECTION_STAGE_COUNT, 7)
+  assert.equal(stage.length, 7)
+  for (const card of stage) {
+    assert.equal(typeof card.href, 'string')
+    assert.ok(card.imageSrc.startsWith('/'))
   }
 })
 

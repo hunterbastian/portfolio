@@ -15,30 +15,27 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - name: Lint
         run: npm run lint
       - name: Type Check
         run: npx tsc --noEmit
-      - name: Theme regressions
-        run: npm run test:theme
+      - name: Unit + theme tests
+        run: npm test
       - name: Build
         run: npm run build
       - name: Start server
         run: npm start &
       - name: Wait for server
         run: npx wait-on http://localhost:3000
-      - name: Lighthouse CI
-        run: |
-          npx -y lighthouse http://localhost:3000 \
-            --only-categories=performance,accessibility,seo,best-practices \
-            --budgets-path=.lighthousebudgets.json \
-            --output json --output-path ./lhci.json --quiet || true
-      - name: Upload LH report
+      - name: Lighthouse budgets
+        # Fails the job when any page breaks .lighthousebudgets.json (median of 3 runs).
+        run: node scripts/check-lighthouse-budgets.mjs --runs 3 --out lighthouse-reports http://localhost:3000/ http://localhost:3000/projects/lumo
+      - name: Upload LH reports
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: lighthouse-report
-          path: lhci.json
-
+          name: lighthouse-reports
+          path: lighthouse-reports

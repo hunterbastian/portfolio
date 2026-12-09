@@ -28,7 +28,8 @@ test('home background helpers preserve keys and display fields', () => {
 test('home background beats stay a short newest-first momentum timeline', () => {
   const source = readFileSync(new URL('../content/homepage.ts', import.meta.url), 'utf8')
   const start = source.indexOf('export const backgroundBeats')
-  const end = source.indexOf('export const experienceItems')
+  const nextExport = source.indexOf('export const', start + 1)
+  const end = nextExport === -1 ? source.length : nextExport
   const years = [...source.slice(start, end).matchAll(/year: '([^']+)'/g)].map((match) => match[1])
 
   assert.equal(getHomeBackgroundSortYear('2024 - Present'), 2024)

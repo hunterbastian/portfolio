@@ -59,7 +59,7 @@ scripts/           Utility scripts
 
 ## Notes
 
-- Node.js `>= 18.17.0`
+- Node.js 22.14 (see `.nvmrc`)
 - `npm run lighthouse` expects a local server at `http://localhost:3000`
 
 ## Responsive Transition Notes

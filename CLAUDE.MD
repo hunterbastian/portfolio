@@ -2,14 +2,16 @@
 
 ## Project Overview
 
-Hunter Bastian's personal portfolio website. Next.js 15 App Router, React 19, TypeScript, Tailwind CSS, Framer Motion, Three.js.
+Hunter Bastian's personal portfolio website. Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 3 (shadcn / Radix / Base UI), Framer Motion + `motion`, Three.js via `@react-three/fiber`, MDX projects in `content/projects`.
+
+**Source of truth:** `PRODUCT.md` (audiences, brand, anti-references) and `design.md` ("Quiet Field Notebook" tokens) win over this file wherever the two disagree. Read them before design or copy work.
 
 ## Commands
 
 ```bash
 # Development
 npm run dev              # Dev server on 127.0.0.1:3000 (use this, not dev:turbo)
-npm run dev:turbo        # Turbopack mode — BREAKS JetBrains Mono font, avoid
+npm run dev:turbo        # Turbopack dev mode — not the supported path, avoid
 
 # Building
 npm run build            # Production build
@@ -18,7 +20,9 @@ npm run start            # Start production server
 
 # Quality
 npm run lint             # ESLint
-npm run test:snake       # Run snake game unit tests (Node test runner)
+npx tsc --noEmit         # Type check
+npm test                 # All unit tests: src/lib/*.test.mts + theme regressions (Node test runner)
+npm run test:snake       # Snake game tests only
 npm run optimize-images  # Optimize images via scripts/optimize-images.js
 npm run lighthouse       # Lighthouse audit (requires local server running first)
 ```
@@ -99,23 +103,28 @@ import { IconChevronLeft, IconTag } from 'nucleo-pixel-essential'
 
 ## Typography
 
-- **Inter**: Primary UI font
-- **JetBrains Mono**: Code/monospace — **incompatible with Turbopack**
-- **EB Garamond**: Serif accents
+All fonts are self-hosted (`next/font/local` in `src/app/layout.tsx`, `@font-face` in `globals.css` / `cards.css`). OFL licenses sit beside the files in `public/fonts/`.
+
+- **DM Sans** (`--font-dm-sans`, variable 100–1000): body copy and interface text. Tailwind `font-sans`, `font-inter` and `font-header` all resolve to it.
+- **Paper Mono** (`--font-paper-mono`, variable 100–800): dates, labels, technical text. Tailwind `font-mono`. The legacy `--font-geist-mono` and `--font-geist-pixel-square` variables are aliased to Paper Mono in `globals.css`.
+- **PP Mondwest**: display accents (`@font-face` in `globals.css`).
+- **Kuronuri 10**: serif bio text on the dark cards pages (`/`, `/projects`, `/cv`), loaded from `@lihbr/kuronuri` in `cards.css`.
+- **HB Redaction**: serif accent (`font-redaction`).
+
+Note: `design.md` still lists Geist Mono / Geist Pixel Square in its typography tokens; the code now renders Paper Mono through those variables.
 
 Fluid sizing via `clamp()` in `tailwind.config.ts`.
 
 ## Gotchas
 
-- **Use `npm run dev`, not `dev:turbo`** — Turbopack breaks JetBrains Mono
+- **Use `npm run dev`, not `dev:turbo`** — production builds use webpack (`next build --webpack`), so dev on the same bundler
 - **WATCHPACK_POLLING** is set in dev commands for filesystem watch reliability
-- **Node 22.14.0** required (see `.nvmrc`) — `engines` field in package.json says >=18.17.0 but `.nvmrc` pins 22.14.0
+- **Node 22.14.0** (see `.nvmrc`). CI should read the version from `.nvmrc`; `npm test` relies on `--experimental-strip-types`, which needs Node 22.6+
 - **Three.js SSR**: Always use `HeroCanvasWrapper` (not `HeroCanvas` directly) for SSR safety
 - **MDX errors**: Verify frontmatter fields and component imports; check `src/lib/projects.ts` for loading logic
 - **Performance budget**: `.lighthousebudgets.json` — run `npm run build:analyze` after significant changes
 - **`overflow-hidden` clips box shadows**: Framer Motion height-animation wrappers use `overflow-hidden`. Add padding (`pb-6`) to `contentClassName` to create space *inside* the clip boundary so child shadows render.
 - **`CollapsibleSection` shadow clipping**: Use `contentClassName="mt-4 pb-6"` (not outer section padding) to prevent box shadows being clipped by the animation wrapper's `overflow-hidden`.
-- **Hero headline one-line**: Add `whitespace-nowrap` to the `<h1>` in `AnimatedHomePage.tsx:522` to prevent "Hunter Bastian // Studio Alpine" from wrapping.
 - **Profile picture**: `public/images/profilepicture.webp` — 200×200 WebP, 13KB. Regenerate with `sharp` if updating; keep dimensions ≤200px.
 - **No frosted glass on Endeavors or Contact cards** — user explicitly reverted this; don't re-add.
 - **No dark mode toggle** — user decided against it; site respects `prefers-color-scheme` only.
@@ -126,19 +135,13 @@ Fluid sizing via `clamp()` in `tailwind.config.ts`.
 
 ## Color System
 
-Light-by-default, warm neutral palette. August palette (白色 · 縹色 · 銀鼠 · 肉色). Dark mode via `.dark` class on `<html>` (respects OS `prefers-color-scheme`).
+Tokens live in `globals.css` (`:root`, written in `oklch`) and follow `design.md`: warm paper canvas, soft ink, sparse green/blue accents. Don't hard-code hex values from this file; read the current tokens.
 
-**Light mode** (`:root` in `globals.css`):
-- `--background: #f2f0ec` — warm off-white canvas
-- `--card: #f6f5f3` — slightly lighter panels
-- `--foreground: #3f4f5c` — slate blue text
-- `--accent: #d4928e` — dusty rose / apricot
+Two page families render differently:
+- **Dark cards pages** (`/`, `/projects`, `/cv`): `html[data-cards-portfolio]`, canvas `#0E0E0D`, ink `#EDEBE6`, styles in `cards.css`. Set by the boot script in `layout.tsx`.
+- **Light showcase pages** (`/playground`, 404): `html[data-home-showcase]`, canvas `HOME_SHOWCASE_CANVAS` from `src/lib/home-showcase.ts`.
 
-**Dark mode** (`.dark` in `globals.css`):
-- `--background: #1e2830` — dark charcoal canvas
-- `--card: #2a2c2f` — slightly lighter panels
-- `--foreground: #cdc8c0` — warm light gray text
-- `--accent: #d4928e` — dusty rose (same as light)
+No dark mode toggle (see Gotchas).
 
 ## Deployment
 

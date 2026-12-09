@@ -1306,7 +1306,8 @@ html[data-not-found-showcase] .not-found-showcase *::after {
 }
 
 .not-found-showcase-copy p {
-  color: var(--showcase-mute);
+  /* Body-size copy needs 4.5:1 (WCAG 1.4.3); --showcase-mute is ~3.3:1 on the canvas. */
+  color: #6b6b67;
 }
 
 .not-found-showcase a {

@@ -46,8 +46,8 @@ test('project contact CTA aria labels include project and person context', () =>
     'View resume after reading Middle-Earth Journey',
   )
   assert.equal(
-    getProjectContactEmailAriaLabel('Hunter Bastian', 'Middle-Earth Journey'),
-    'Email Hunter Bastian about work like Middle-Earth Journey',
+    getProjectContactEmailAriaLabel('Middle-Earth Journey'),
+    'Email me about work like Middle-Earth Journey',
   )
 })
 
@@ -55,7 +55,6 @@ test('project contact CTA actions preserve order, labels, analytics, and aria me
   assert.deepEqual(
     getProjectContactCtaActions({
       inquiryHref: 'mailto:hunter@example.com',
-      personName: 'Hunter Bastian',
       projectTitle: 'Middle-Earth Journey',
     }),
     [
@@ -71,7 +70,7 @@ test('project contact CTA actions preserve order, labels, analytics, and aria me
       {
         analyticsKind: 'external',
         analyticsTarget: 'email',
-        ariaLabel: 'Email Hunter Bastian about work like Middle-Earth Journey',
+        ariaLabel: 'Email me about work like Middle-Earth Journey',
         href: 'mailto:hunter@example.com',
         icon: 'mail',
         label: 'Email me',
@@ -85,7 +84,6 @@ test('activateProjectContactCtaAction tracks resume navigation action ordering',
   const analyticsContext = getProjectContactAnalyticsContext('lumo', 'Lumo')
   const [resumeAction] = getProjectContactCtaActions({
     inquiryHref: 'mailto:hunter@example.com',
-    personName: 'Hunter Bastian',
     projectTitle: 'Lumo',
   })
   const calls: unknown[] = []
@@ -112,7 +110,6 @@ test('activateProjectContactCtaAction tracks email external action ordering', ()
   const analyticsContext = getProjectContactAnalyticsContext('lumo', 'Lumo')
   const [, emailAction] = getProjectContactCtaActions({
     inquiryHref: 'mailto:hunter@example.com',
-    personName: 'Hunter Bastian',
     projectTitle: 'Lumo',
   })
   const calls: unknown[] = []

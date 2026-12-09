@@ -15,7 +15,7 @@ import {
   getProjectContactAnalyticsContext,
   getProjectContactCtaActions,
 } from '@/lib/project-contact-cta'
-import { siteConfig, siteProjectInquiryHref } from '@/lib/site'
+import { siteProjectInquiryHref } from '@/lib/site'
 
 interface ProjectContactCTAProps {
   projectSlug: string
@@ -39,7 +39,6 @@ export default function ProjectContactCTA({ projectSlug, projectTitle }: Project
   const analyticsContext = getProjectContactAnalyticsContext(projectSlug, projectTitle)
   const actions = getProjectContactCtaActions({
     inquiryHref: siteProjectInquiryHref,
-    personName: siteConfig.personName,
     projectTitle,
   })
 
@@ -61,7 +60,7 @@ export default function ProjectContactCTA({ projectSlug, projectTitle }: Project
     >
       <div className="space-y-4">
         <div className="space-y-1.5">
-          <p className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-muted-foreground/62">
+          <p className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-muted-foreground">
             {PROJECT_CONTACT_CTA_COPY.eyebrow}
           </p>
           <h2

@@ -129,7 +129,7 @@ function PageTopMeta() {
   const [sunBlinking, setSunBlinking] = useState(false)
   const [activeSectionId, setActiveSectionId] = useState<string>(HOME_SECTION_NAV_ITEMS[0].id)
   const mobileMenuOpenRef = useRef(false)
-  const headerRef = useRef<HTMLDivElement>(null)
+  const headerRef = useRef<HTMLElement>(null)
   const sunIdleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const sunBlinkTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const haptic = useWebHaptics()
@@ -253,7 +253,7 @@ function PageTopMeta() {
   }, [persistVisible])
 
   return (
-    <div
+    <header
       ref={headerRef}
       data-site-chrome=""
       data-home-editorial={persistVisible || undefined}
@@ -321,7 +321,7 @@ function PageTopMeta() {
           <MobileNavigation open={mobileMenuOpen} onOpenChange={setMobileMenuOpen} />
         </div>
       </div>
-    </div>
+    </header>
   )
 }
 

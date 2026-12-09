@@ -32,7 +32,7 @@ export const PROJECT_END_NAV_SECTION_CLASS_NAME =
 export const PROJECT_END_NAV_HEADER_CLASS_NAME = 'mb-4 space-y-1.5'
 
 export const PROJECT_END_NAV_EYEBROW_CLASS_NAME =
-  'font-mono text-[0.68rem] uppercase tracking-[0.12em] text-muted-foreground/62'
+  'font-mono text-[0.68rem] uppercase tracking-[0.12em] text-muted-foreground'
 
 export const PROJECT_END_NAV_HEADING_CLASS_NAME =
   'font-mono text-[0.98rem] font-medium leading-snug text-foreground sm:text-[1.05rem]'
@@ -56,7 +56,7 @@ export const PROJECT_END_NAV_LINK_META_CLASS_NAME =
   'flex min-w-0 items-center justify-between gap-3'
 
 export const PROJECT_END_NAV_LABEL_CLASS_NAME =
-  'font-mono text-[0.64rem] uppercase tracking-[0.12em] text-muted-foreground/65'
+  'font-mono text-[0.64rem] uppercase tracking-[0.12em] text-muted-foreground'
 
 export const PROJECT_END_NAV_ICON_CLASS_NAME =
   'h-3 w-3 shrink-0 text-muted-foreground transition-color duration-150 group-hover:text-foreground'

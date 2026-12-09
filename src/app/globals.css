@@ -39,9 +39,9 @@ body .preserve-name-case * {
 @font-face {
   font-family: 'PP Mondwest';
   src:
-    url('/fonts/PPMondwest-Regular.otf') format('opentype'),
     local('PP Mondwest Regular'),
-    local('PPMondwest-Regular');
+    local('PPMondwest-Regular'),
+    url('/fonts/pp-mondwest-latin-400.woff2') format('woff2');
   font-style: normal;
   font-weight: 400;
   font-display: swap;

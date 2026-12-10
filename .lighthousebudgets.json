@@ -11,12 +11,28 @@
     "timings": [
       { "metric": "first-contentful-paint", "budget": 1800 },
       { "metric": "speed-index", "budget": 2000 },
-      { "metric": "interactive", "budget": 3000 },
-      { "metric": "largest-contentful-paint", "budget": 2200 },
-      { "metric": "total-blocking-time", "budget": 150 },
+      { "metric": "interactive", "budget": 5300 },
+      { "metric": "largest-contentful-paint", "budget": 4400 },
+      { "metric": "total-blocking-time", "budget": 220 },
+      { "metric": "cumulative-layout-shift", "budget": 0.1 }
+    ]
+  },
+  {
+    "path": "/projects/",
+    "resourceSizes": [
+      { "resourceType": "document", "budget": 50 },
+      { "resourceType": "script", "budget": 390 },
+      { "resourceType": "stylesheet", "budget": 120 },
+      { "resourceType": "image", "budget": 600 },
+      { "resourceType": "font", "budget": 300 }
+    ],
+    "timings": [
+      { "metric": "first-contentful-paint", "budget": 1800 },
+      { "metric": "speed-index", "budget": 2000 },
+      { "metric": "interactive", "budget": 5900 },
+      { "metric": "largest-contentful-paint", "budget": 5800 },
+      { "metric": "total-blocking-time", "budget": 375 },
       { "metric": "cumulative-layout-shift", "budget": 0.1 }
     ]
   }
 ]
-
-

@@ -106,10 +106,8 @@
 
 /* Homepage: the name is screen-reader only, so the role line sits level with the clock. */
 .cards-identity > .sr-only + .cards-role {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
   margin-top: 0;
+  line-height: 44px;
 }
 
 .cards-clock {

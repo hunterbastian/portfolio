@@ -52,6 +52,9 @@ export default function CardsHome() {
             )
             })}
             </nav>
+            <p className="cards-signature" aria-hidden="true">
+              Hunter Bastian
+            </p>
           </div>
         </div>
       </div>

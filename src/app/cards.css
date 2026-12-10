@@ -223,6 +223,31 @@
   row-gap: 2px;
 }
 
+/*
+ * Wynn Book (sloped), Josh Puckett's recreation of Karen Wynn Fonstad's
+ * map lettering from The Atlas of Middle-earth. joshpuckett.me/middle-earth
+ */
+@font-face {
+  font-family: "Wynn";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/wynn/wynn-book.woff2") format("woff2");
+}
+
+.cards-signature {
+  margin-top: 12px;
+  color: var(--fg-muted);
+  font-family: "Wynn", "Kuronuri 10", "Times New Roman", Times, serif;
+  font-size: 30px;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  text-transform: none !important;
+  user-select: none;
+}
+
 .cards-text-link {
   display: inline-flex;
   align-items: center;

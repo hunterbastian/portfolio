@@ -11,7 +11,7 @@ export default function CardsHeader({ heading = false }: { heading?: boolean }) 
     <header className="cards-header">
       <div className="cards-identity">
         {heading ? (
-          <h1 className="cards-name">{name}</h1>
+          <h1 className="sr-only">{name}</h1>
         ) : (
           <Link className="cards-name cards-name-link" href="/">
             {name}

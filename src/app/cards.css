@@ -13,6 +13,8 @@
   --fg-muted: #8f8d88;
   --fg-subtle: #6f6d68;
   --line: #34332e;
+  /* Sage green from Tolkien's 1937 dust jacket for The Hobbit. */
+  --link-hover: #94ad84;
   --radius: 10px;
   --ease-tactile: cubic-bezier(0.23, 1, 0.32, 1);
   --dur-hover: 150ms;
@@ -100,6 +102,12 @@
   font-feature-settings: "c2sc", "smcp";
   letter-spacing: 0.12em;
   line-height: 1.4;
+}
+
+/* Homepage: the name is screen-reader only, so the role line sits level with the clock. */
+.cards-identity > .sr-only + .cards-role {
+  margin-top: 0;
+  line-height: 44px;
 }
 
 .cards-clock {
@@ -624,7 +632,7 @@ html:has(.cards-root) .email-copy-toast[data-visible='true'] {
   .cards-text-link:hover,
   .cards-cv-action:hover,
   .cards-cv-work-link:hover {
-    color: var(--fg-muted);
+    color: var(--link-hover);
   }
 
   .cards-project-card:hover {

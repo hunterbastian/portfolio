@@ -9,6 +9,7 @@ import { BLANK_LINK_TARGET, SAFE_BLANK_LINK_REL, isExternalHttpHref } from '@/li
 export default function CardsHome() {
   const bio = getCardsHomeBio()
   const links = getCardsHomeLinks()
+  const [lead, rest] = splitLeadSentence(bio.body)
 
   return (
     <div className={`cards-root ${cardsFont.className}`}>
@@ -18,8 +19,10 @@ export default function CardsHome() {
         <div className="cards-home-hero">
           <div className="cards-home-copy">
             <div className="cards-bio">
-              <p>{bio.body}</p>
-              <p>{bio.hire}</p>
+              <p>
+                <span className="cards-bio-lead">{lead}</span>
+                {rest ? ` ${rest}` : null} {bio.hire}
+              </p>
             </div>
             <nav className="cards-nav" aria-label="Links">
           {links.map((item) => {
@@ -64,4 +67,10 @@ export default function CardsHome() {
       </div>
     </div>
   )
+}
+
+/** First sentence leads in full ink; the rest of the bio follows in muted grey. */
+function splitLeadSentence(text: string): [string, string] {
+  const match = text.match(/^(.+?[.!?])\s+([\s\S]+)$/)
+  return match ? [match[1], match[2]] : [text, '']
 }

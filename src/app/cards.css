@@ -240,7 +240,8 @@
 
 @media (min-width: 560px) {
   .cards-nav {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
   }
 }
 
@@ -292,6 +293,7 @@
 .cards-text-link {
   display: inline-flex;
   align-items: center;
+  white-space: nowrap;
   min-height: 44px;
   color: var(--fg);
   font-size: 13px;

@@ -61,12 +61,27 @@
  * the notch height and scrolls.
  */
 .cards-home {
-  height: 100dvh;
+  height: 100svh;
   min-height: 0;
 }
 
 html:has(.cards-home) body {
   padding: 0;
+}
+
+/*
+ * Some mobile browsers (toolbars that float over the page) report a viewport
+ * taller than what is visible, so the page could still scroll. Lock the
+ * document on the homepage: a swipe only bounces, it never moves the page.
+ */
+html:has(.cards-home),
+html:has(.cards-home) body {
+  height: 100%;
+  overflow: hidden;
+}
+
+html:has(.cards-home) .cards-root {
+  min-height: 0;
 }
 
 .cards-header {
@@ -472,33 +487,6 @@ html:has(.cards-home) body {
   line-height: 1.2;
   text-transform: none !important;
   user-select: none;
-}
-
-/* A terminal caret after the name. */
-.cards-caret {
-  display: inline-block;
-  width: 0.55em;
-  height: 1.05em;
-  margin-left: 3px;
-  background: var(--silver-dim);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .cards-caret {
-    animation: cards-caret-blink 1.1s steps(1, end) infinite;
-  }
-}
-
-@keyframes cards-caret-blink {
-  0%,
-  50% {
-    opacity: 1;
-  }
-
-  50.01%,
-  100% {
-    opacity: 0;
-  }
 }
 
 .cards-text-link {

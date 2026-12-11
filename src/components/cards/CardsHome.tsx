@@ -110,7 +110,6 @@ export default function CardsHome({ projects }: { projects: readonly PortfolioPr
             <div className="cards-signoff cards-rise" style={rise(8)}>
               <p className="cards-signature" aria-hidden="true">
                 Hunter Bastian
-                <span className="cards-caret" />
               </p>
               <p className="cards-coords">40.39° N · 111.85° W</p>
             </div>

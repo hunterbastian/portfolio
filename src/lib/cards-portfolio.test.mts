@@ -99,7 +99,7 @@ test('cards pages use the tuned dark palette and do not follow the device theme'
   assert.match(css, /font-family: "Kuronuri 10"/)
   assert.match(css, /kuronuri-10-latin-400-normal\.woff2/)
   assert.match(css, /kuronuri-10-latin-ext-400-normal\.woff2/)
-  assert.match(css, /\.cards-bio p \{[^}]*font-size: 16px/)
+  assert.match(css, /\.cards-bio p \{[^}]*font-size: 15px/)
   assert.match(css, /\.cards-bio p \{[^}]*font-weight: 600/)
   assert.match(css, /\.cards-bio \{[^}]*text-align: center/)
   assert.equal(css.includes('font-size: 30px'), false)

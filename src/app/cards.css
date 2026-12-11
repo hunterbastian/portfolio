@@ -244,7 +244,7 @@ html:has(.cards-home) .cards-root {
 
 .cards-bio p {
   color: var(--fg-muted);
-  font-size: 16px;
+  font-size: 15px;
   font-style: normal;
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -261,7 +261,7 @@ html:has(.cards-home) .cards-root {
 
 @media (min-width: 560px) {
   .cards-bio p {
-    font-size: 20px;
+    font-size: 19px;
   }
 
   .cards-bio p.cards-bio-lead {
@@ -284,7 +284,7 @@ html:has(.cards-home) .cards-root {
   gap: 6px;
   min-height: 32px;
   color: var(--fg);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: -0.005em;
   text-decoration: none;
@@ -400,7 +400,7 @@ html:has(.cards-home) .cards-root {
 .cards-home-tile-title {
   min-width: 0;
   overflow: hidden;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 650;
   letter-spacing: -0.015em;
   line-height: 1.2;
@@ -421,7 +421,7 @@ html:has(.cards-home) .cards-root {
 .cards-home-tile-meta {
   overflow: hidden;
   color: var(--fg-muted);
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1.3;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -442,11 +442,11 @@ html:has(.cards-home) .cards-root {
   }
 
   .cards-home-tile-title {
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .cards-home-tile-meta {
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .cards-home-tile-arrow {
@@ -455,11 +455,11 @@ html:has(.cards-home) .cards-root {
   }
 
   .cards-home-work-grid > li:nth-child(2) .cards-home-tile-title {
-    font-size: 17px;
+    font-size: 16px;
   }
 
   .cards-home-work-grid > li:nth-child(2) .cards-home-tile-meta {
-    font-size: 14px;
+    font-size: 13px;
   }
 }
 
@@ -519,11 +519,17 @@ html:has(.cards-home) .cards-root {
   }
 }
 
+/* Homepage header runs a step smaller than on the inner pages. */
+.cards-home .cards-role,
+.cards-home .cards-clock {
+  font-size: 11px;
+}
+
 /* Phones: tighter link rows so everything sits on one screen. */
 @media (max-width: 559px) {
   .cards-home .cards-text-link {
     min-height: 36px;
-    font-size: 14px;
+    font-size: 13px;
   }
 }
 
@@ -534,7 +540,7 @@ html:has(.cards-home) .cards-root {
   }
 
   .cards-bio p {
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .cards-home-tile-meta,
@@ -584,7 +590,7 @@ html:has(.cards-home) .cards-root {
 .cards-coords {
   color: var(--silver-dim);
   font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 400;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
@@ -596,7 +602,7 @@ html:has(.cards-home) .cards-root {
   align-items: center;
   color: var(--silver);
   font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0;
   line-height: 1.2;
@@ -611,7 +617,7 @@ html:has(.cards-home) .cards-root {
   white-space: nowrap;
   min-height: 44px;
   color: var(--fg-muted);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.005em;
   line-height: 1.3;

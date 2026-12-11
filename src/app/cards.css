@@ -1030,21 +1030,11 @@ html:has(.cards-root) .email-copy-toast[data-visible='true'] {
 
 @media (min-width: 720px) {
   .cards-grass--strip {
-    height: 168px;
+    height: 136px;
   }
 }
 
 .cards-root:has(.cards-grass) .cards-frame-page {
   position: relative;
   z-index: 1;
-}
-
-.cards-root:has(.cards-grass--strip) .cards-frame-page {
-  padding-bottom: max(128px, env(safe-area-inset-bottom));
-}
-
-@media (min-width: 720px) {
-  .cards-root:has(.cards-grass--strip) .cards-frame-page {
-    padding-bottom: 176px;
-  }
 }

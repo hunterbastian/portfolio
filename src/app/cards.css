@@ -689,6 +689,43 @@ html:has(.cards-root) .email-copy-toast[data-visible='true'] {
   }
 }
 
+/*
+ * Phones: one 8px rhythm from the header rule down to the coordinates.
+ * Header rule to bio 40, bio to link rule 32, link rule to first label 24,
+ * rows 40 apart (still a comfortable tap height), last row to signature 32.
+ */
+@media (max-width: 559px) {
+  .cards-home .cards-header-rule {
+    margin-top: 12px;
+  }
+
+  .cards-home-hero {
+    padding-block: 40px 40px;
+  }
+
+  .cards-home-copy {
+    gap: 32px;
+  }
+
+  .cards-home .cards-nav {
+    padding-top: 4px;
+    column-gap: 16px;
+  }
+
+  .cards-home .cards-text-link {
+    min-height: 40px;
+  }
+
+  .cards-signoff {
+    margin-top: 0;
+    gap: 8px;
+  }
+
+  .cards-signature {
+    font-size: 32px;
+  }
+}
+
 @media (max-width: 640px) {
   .cards-cv-bar {
     flex-direction: column;

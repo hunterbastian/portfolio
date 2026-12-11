@@ -18,6 +18,7 @@ export interface PortfolioProjectSource {
   slug: string
   frontmatter: {
     category: string
+    date?: string
     title: string
   }
 }
@@ -171,10 +172,35 @@ export function getPortfolioProjectCards(projects: readonly PortfolioProjectSour
   return groupPortfolioProjects(HOME_GRID_PIECES, projects)
 }
 
+export const CARDS_HOME_X_HREF = 'https://x.com/hunterbastian'
+
+/**
+ * The most recent case studies by frontmatter date, for the homepage preview.
+ * Only cards that open a project page on this site qualify.
+ */
+export function getCardsHomeRecentProjects(projects: readonly PortfolioProjectSource[], count = 3) {
+  const dateBySlug = new Map(projects.map((project) => [project.slug, project.frontmatter.date ?? '']))
+
+  return getPortfolioProjectCards(projects)
+    .filter((card) => !card.external && card.href?.startsWith('/projects/'))
+    .map((card) => ({ card, date: dateBySlug.get(card.href!.slice('/projects/'.length)) ?? '' }))
+    .filter(({ date }) => date.length > 0)
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+    .slice(0, count)
+    .map(({ card }) => card)
+}
+
 export function getCardsHomeLinks(): ShowcaseLink[] {
+  const showcaseLinks = getShowcaseLinks()
+  const githubIndex = showcaseLinks.findIndex((link) => link.label === 'GitHub')
+  const xLink: ShowcaseLink = { external: true, href: CARDS_HOME_X_HREF, label: 'X' }
+  const contactLinks =
+    githubIndex === -1
+      ? [...showcaseLinks, xLink]
+      : [...showcaseLinks.slice(0, githubIndex + 1), xLink, ...showcaseLinks.slice(githubIndex + 1)]
+
   return [
-    { external: false, href: '/projects', label: 'Projects' },
-    ...getShowcaseLinks(),
+    ...contactLinks,
     ...getShowcaseEndeavors().map((item) => ({
       external: item.external,
       href: item.href,

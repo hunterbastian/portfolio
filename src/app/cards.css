@@ -1230,3 +1230,34 @@ html:has(.cards-root) .email-copy-toast[data-visible='true'] {
 @keyframes cards-arc-notch {
   to { opacity: 0.8; }
 }
+
+/*
+ * Topographic contours behind the homepage: one static 8 KB SVG, very faint,
+ * strongest at the edges and fading out behind the text.
+ */
+.cards-home {
+  position: relative;
+  isolation: isolate;
+}
+
+.cards-home::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/topo-lehi.svg") center / cover no-repeat;
+  opacity: 0.15;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, rgb(0 0 0 / 0.45), #000 100%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, rgb(0 0 0 / 0.45), #000 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cards-home::before {
+    animation: cards-topo-in 1400ms ease-out both;
+  }
+}
+
+@keyframes cards-topo-in {
+  from { opacity: 0; }
+}

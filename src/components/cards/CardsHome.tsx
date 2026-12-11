@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import CardsHeader from '@/components/cards/CardsHeader'
+import HomeGrass from '@/components/cards/HomeGrass'
 import EmailCopyLink from '@/components/showcase/EmailCopyLink'
 import {
   getCardsHomeBio,
@@ -26,6 +27,7 @@ export default function CardsHome({ projects }: { projects: readonly PortfolioPr
 
   return (
     <div className={`cards-root ${cardsFont.className} ${cardsMonoFont.variable}`}>
+      <HomeGrass />
       <div className="cards-frame-page cards-home">
         <div className="cards-rise" style={rise(0)}>
           <CardsHeader heading />

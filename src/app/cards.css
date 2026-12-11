@@ -991,3 +991,60 @@ html:has(.cards-root) .email-copy-toast[data-visible='true'] {
     transform: none;
   }
 }
+
+/*
+ * ASCII grass behind the homepage (src/components/cards/AsciiGrass.tsx).
+ * Fixed, non-interactive, fades in once the shader has drawn.
+ */
+.cards-grass {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1200ms var(--ease-tactile);
+}
+
+.cards-grass[data-ready='true'] {
+  opacity: 1;
+}
+
+.cards-grass--field {
+  top: 0;
+  height: 100%;
+}
+
+.cards-grass[data-ready='true'].cards-grass--field {
+  opacity: 0.6;
+}
+
+.cards-grass--strip {
+  height: 120px;
+  -webkit-mask-image: linear-gradient(to top, #000 70%, transparent);
+  mask-image: linear-gradient(to top, #000 70%, transparent);
+}
+
+@media (min-width: 720px) {
+  .cards-grass--strip {
+    height: 168px;
+  }
+}
+
+.cards-root:has(.cards-grass) .cards-frame-page {
+  position: relative;
+  z-index: 1;
+}
+
+.cards-root:has(.cards-grass--strip) .cards-frame-page {
+  padding-bottom: max(128px, env(safe-area-inset-bottom));
+}
+
+@media (min-width: 720px) {
+  .cards-root:has(.cards-grass--strip) .cards-frame-page {
+    padding-bottom: 176px;
+  }
+}

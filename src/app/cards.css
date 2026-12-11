@@ -127,7 +127,7 @@ html:has(.cards-home) .cards-root {
   color: var(--silver-dim);
   font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.03em;
   line-height: 1.4;
   text-transform: uppercase;
 }
@@ -150,7 +150,7 @@ html:has(.cards-home) .cards-root {
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum";
-  letter-spacing: 0.06em;
+  letter-spacing: 0.03em;
   line-height: 1;
 }
 
@@ -247,7 +247,7 @@ html:has(.cards-home) .cards-root {
   font-size: 15px;
   font-style: normal;
   font-weight: 600;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.025em;
   line-height: 1.3;
   text-align: center;
   text-transform: none !important;
@@ -286,7 +286,7 @@ html:has(.cards-home) .cards-root {
   color: var(--fg);
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: -0.005em;
+  letter-spacing: -0.02em;
   text-decoration: none;
   transition: color var(--dur-hover) var(--ease-tactile);
 }
@@ -323,7 +323,7 @@ html:has(.cards-home) .cards-root {
  * Glass card: a soft grey sheen from the top, a bright bevel on the rim, and
  * a faint glow of the cover's own colour bleeding through from behind.
  */
-.cards-home-tile {
+.cards-glass-tile {
   position: relative;
   isolation: isolate;
   display: flex;
@@ -348,11 +348,11 @@ html:has(.cards-home) .cards-root {
     transform 260ms var(--ease-tactile);
 }
 
-.cards-home-work-grid > li:nth-child(2) .cards-home-tile {
+.cards-home-work-grid > li:nth-child(2) .cards-glass-tile {
   transform: translateY(-4px);
 }
 
-.cards-home-tile-glow {
+.cards-glass-tile-glow {
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -361,11 +361,11 @@ html:has(.cards-home) .cards-root {
   transform: scale(1.3);
 }
 
-.cards-home-tile-glow-image {
+.cards-glass-tile-glow-image {
   object-fit: cover;
 }
 
-.cards-home-tile-frame {
+.cards-glass-tile-frame {
   position: relative;
   display: block;
   aspect-ratio: 4 / 3;
@@ -377,19 +377,19 @@ html:has(.cards-home) .cards-root {
     0 0 0 1.5px rgb(255 255 255 / 0.1);
 }
 
-.cards-home-tile-image {
+.cards-glass-tile-image {
   object-fit: cover;
   transition: transform 420ms var(--ease-tactile);
 }
 
-.cards-home-tile-copy {
+.cards-glass-tile-copy {
   display: flex;
   flex-direction: column;
   gap: 1px;
   padding: 8px 6px 9px;
 }
 
-.cards-home-tile-title-row {
+.cards-glass-tile-title-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -397,18 +397,18 @@ html:has(.cards-home) .cards-root {
   min-width: 0;
 }
 
-.cards-home-tile-title {
+.cards-glass-tile-title {
   min-width: 0;
   overflow: hidden;
   font-size: 11px;
   font-weight: 650;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.03em;
   line-height: 1.2;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.cards-home-tile-arrow {
+.cards-glass-tile-arrow {
   flex: 0 0 auto;
   width: 11px;
   height: 11px;
@@ -418,63 +418,79 @@ html:has(.cards-home) .cards-root {
     transform 260ms var(--ease-tactile);
 }
 
-.cards-home-tile-meta {
+.cards-glass-tile-meta-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cards-glass-tile-year {
+  flex: 0 0 auto;
+  color: var(--fg-subtle);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cards-glass-tile-meta {
   overflow: hidden;
   color: var(--fg-muted);
   font-size: 10px;
+  letter-spacing: -0.01em;
   line-height: 1.3;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 @media (min-width: 560px) {
-  .cards-home-tile {
+  .cards-glass-tile {
     padding: 7px 7px 0;
     border-radius: 20px;
   }
 
-  .cards-home-tile-frame {
+  .cards-glass-tile-frame {
     border-radius: 14px;
   }
 
-  .cards-home-tile-copy {
+  .cards-glass-tile-copy {
     padding: 11px 9px 12px;
   }
 
-  .cards-home-tile-title {
+  .cards-glass-tile-title {
     font-size: 14px;
   }
 
-  .cards-home-tile-meta {
+  .cards-glass-tile-meta {
     font-size: 12px;
   }
 
-  .cards-home-tile-arrow {
+  .cards-glass-tile-arrow {
     width: 14px;
     height: 14px;
   }
 
-  .cards-home-work-grid > li:nth-child(2) .cards-home-tile-title {
+  .cards-home-work-grid > li:nth-child(2) .cards-glass-tile-title {
     font-size: 16px;
   }
 
-  .cards-home-work-grid > li:nth-child(2) .cards-home-tile-meta {
+  .cards-home-work-grid > li:nth-child(2) .cards-glass-tile-meta {
     font-size: 13px;
   }
 }
 
-.cards-home-tile:active {
+.cards-glass-tile:active {
   transform: scale(0.97);
 }
 
-.cards-home-tile:focus-visible,
+.cards-glass-tile:focus-visible,
 .cards-home-work-title:focus-visible {
   outline: 2px solid var(--fg);
   outline-offset: 3px;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .cards-home-tile:hover {
+  .cards-glass-tile:hover {
     transform: translateY(-3px);
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.34),
@@ -484,15 +500,15 @@ html:has(.cards-home) .cards-root {
       0 2px 4px rgb(0 0 0 / 0.5);
   }
 
-  .cards-home-work-grid > li:nth-child(2) .cards-home-tile:hover {
+  .cards-home-work-grid > li:nth-child(2) .cards-glass-tile:hover {
     transform: translateY(-7px);
   }
 
-  .cards-home-tile:hover .cards-home-tile-image {
+  .cards-glass-tile:hover .cards-glass-tile-image {
     transform: scale(1.04);
   }
 
-  .cards-home-tile:hover .cards-home-tile-arrow {
+  .cards-glass-tile:hover .cards-glass-tile-arrow {
     color: var(--link-hover);
     transform: translate(2px, -2px);
   }
@@ -525,6 +541,41 @@ html:has(.cards-home) .cards-root {
   font-size: 11px;
 }
 
+/* Projects page: the same glass tiles, a size up. */
+.cards-project-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cards-project-grid > li {
+  display: flex;
+  min-width: 0;
+}
+
+.cards-project-grid .cards-glass-tile {
+  flex: 1;
+  min-width: 0;
+}
+
+.cards-project-grid .cards-glass-tile-title {
+  font-size: 13px;
+  white-space: normal;
+}
+
+.cards-project-grid .cards-glass-tile-copy {
+  padding: 10px 7px 11px;
+}
+
+@media (min-width: 560px) {
+  .cards-project-grid .cards-glass-tile-title {
+    font-size: 15px;
+  }
+
+  .cards-project-grid .cards-glass-tile-meta,
+  .cards-project-grid .cards-glass-tile-year {
+    font-size: 13px;
+  }
+}
+
 /* Phones: tighter link rows so everything sits on one screen. */
 @media (max-width: 559px) {
   .cards-home .cards-text-link {
@@ -543,7 +594,7 @@ html:has(.cards-home) .cards-root {
     font-size: 14px;
   }
 
-  .cards-home-tile-meta,
+  .cards-glass-tile-meta,
   .cards-coords {
     display: none;
   }
@@ -619,7 +670,7 @@ html:has(.cards-home) .cards-root {
   color: var(--fg-muted);
   font-size: 14px;
   font-weight: 600;
-  letter-spacing: -0.005em;
+  letter-spacing: -0.015em;
   line-height: 1.3;
   text-decoration: none;
   transition:
@@ -648,8 +699,8 @@ html:has(.cards-home) .cards-root {
   margin-top: 18px;
 }
 
-.cards-page-title {
-  margin: 28px 0 22px;
+.cards-root .cards-page-title {
+  margin: 28px 0 18px;
   font-size: 13px;
   font-weight: 500;
   font-variant-caps: all-small-caps;

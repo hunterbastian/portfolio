@@ -1,8 +1,8 @@
 import type { CSSProperties } from 'react'
-import Image from 'next/image'
 import Link from 'next/link'
 
 import CardsHeader from '@/components/cards/CardsHeader'
+import GlassTile from '@/components/cards/GlassTile'
 import EmailCopyLink from '@/components/showcase/EmailCopyLink'
 import {
   getCardsHomeBio,
@@ -54,39 +54,7 @@ export default function CardsHome({ projects }: { projects: readonly PortfolioPr
                 <ul className="cards-home-work-grid">
                   {recent.map((card, index) => (
                     <li key={card.id} className="cards-rise" style={rise(4 + index)}>
-                      <Link className="cards-home-tile" href={card.href!}>
-                        <span className="cards-home-tile-glow" aria-hidden="true">
-                          <Image alt="" className="cards-home-tile-glow-image" fill sizes="48px" src={card.imageSrc} />
-                        </span>
-                        <span className="cards-home-tile-frame">
-                          <Image
-                            alt=""
-                            className="cards-home-tile-image"
-                            fill
-                            priority={index === 0}
-                            sizes="(min-width: 560px) 220px, 34vw"
-                            src={card.imageSrc}
-                          />
-                        </span>
-                        <span className="cards-home-tile-copy">
-                          <span className="cards-home-tile-title-row">
-                            <span className="cards-home-tile-title">{card.title}</span>
-                            <svg
-                              aria-hidden="true"
-                              className="cards-home-tile-arrow"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth="1.6"
-                              viewBox="0 0 16 16"
-                            >
-                              <path d="M4.5 11.5l7-7M5.5 4.5h6v6" />
-                            </svg>
-                          </span>
-                          <span className="cards-home-tile-meta">{card.category}</span>
-                        </span>
-                      </Link>
+                      <GlassTile card={card} priority={index === 0} sizes="(min-width: 560px) 220px, 34vw" />
                     </li>
                   ))}
                 </ul>

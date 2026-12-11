@@ -1166,8 +1166,8 @@ html:has(.cards-root) .email-copy-toast[data-visible='true'] {
 .cards-header-arc {
   display: block;
   width: 100%;
-  height: 22px;
-  margin-top: 14px;
+  height: 16px;
+  margin-top: 16px;
   overflow: visible;
 }
 
@@ -1179,14 +1179,14 @@ html:has(.cards-root) .email-copy-toast[data-visible='true'] {
 }
 
 .cards-header-arc-line {
-  stroke: rgb(201 204 208 / 0.34);
+  stroke: rgb(201 204 208 / 0.28);
   stroke-width: 1px;
 }
 
 .cards-header-arc-glow {
-  stroke: rgb(138 168 194 / 0.22);
-  stroke-width: 5px;
-  filter: blur(3px);
+  stroke: rgb(138 168 194 / 0.1);
+  stroke-width: 3px;
+  filter: blur(2px);
 }
 
 .cards-header-arc-ticks line {
@@ -1196,8 +1196,8 @@ html:has(.cards-root) .email-copy-toast[data-visible='true'] {
 
 .cards-header-arc-notch {
   stroke: #8aa8c2;
-  stroke-width: 1.5px;
-  opacity: 0.85;
+  stroke-width: 1px;
+  opacity: 0.8;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1228,5 +1228,5 @@ html:has(.cards-root) .email-copy-toast[data-visible='true'] {
 }
 
 @keyframes cards-arc-notch {
-  to { opacity: 0.85; }
+  to { opacity: 0.8; }
 }

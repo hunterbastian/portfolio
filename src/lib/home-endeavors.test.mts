@@ -36,11 +36,11 @@ test('home endeavor display helpers provide stable accents and descriptions', ()
   assert.equal(getHomeEndeavorMeta('Unknown'), 'Now')
   assert.deepEqual(getHomeEndeavorThumbnail('studio-alpine'), {
     alt: 'Studio Alpine camera icon',
-    src: '/images/optimized/endeavors/studio-alpine-camera-object-icon.png',
+    src: '/images/optimized/endeavors/studio-alpine-camera-icon.png',
   })
   assert.deepEqual(getHomeEndeavorThumbnail('handshake'), {
     alt: 'Freelance coffee icon',
-    src: '/images/optimized/endeavors/freelance-coffee-object-icon.png',
+    src: '/images/optimized/endeavors/freelance-coffee-icon.png',
   })
   assert.equal(getHomeEndeavorThumbnail(), null)
 })

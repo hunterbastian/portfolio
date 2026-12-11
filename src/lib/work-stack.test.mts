@@ -56,7 +56,7 @@ test('getWorkStackCards maps project media onto the matching scatter slots', () 
 
 test('collage cards use case-study photos instead of home object icons', () => {
   const lumo = project('lumo', 'Lumo')
-  lumo.frontmatter.homeImage = '/images/optimized/projects/lumo-orb-object-icon.png'
+  lumo.frontmatter.homeImage = '/images/optimized/projects/lumo-orb-icon.png'
   lumo.frontmatter.image = '/images/optimized/projects/lumo.webp'
   lumo.frontmatter.imageZoom = 1.4
 
@@ -64,7 +64,7 @@ test('collage cards use case-study photos instead of home object icons', () => {
 
   assert.equal(card?.image, '/images/optimized/projects/lumo.webp')
   assert.equal(card?.imageZoom, 1.4)
-  assert.equal(card?.image.includes('object-icon'), false)
+  assert.equal(card?.image.includes('lumo-orb-icon'), false)
 })
 
 test('playground stacks cap at the pile limit and keep experiment hrefs', () => {

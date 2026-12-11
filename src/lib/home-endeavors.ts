@@ -30,11 +30,11 @@ export type HomeEndeavorRowStyleVars = FeaturedProjectRowStyleVars
 const HOME_ENDEAVOR_THUMBNAILS: Record<NonNullable<HomeLinkItem['iconType']>, HomeEndeavorThumbnail> = {
   'studio-alpine': {
     alt: 'Studio Alpine camera icon',
-    src: '/images/optimized/endeavors/studio-alpine-camera-object-icon.png',
+    src: '/images/optimized/endeavors/studio-alpine-camera-icon.png',
   },
   handshake: {
     alt: 'Freelance coffee icon',
-    src: '/images/optimized/endeavors/freelance-coffee-object-icon.png',
+    src: '/images/optimized/endeavors/freelance-coffee-icon.png',
   },
 }
 

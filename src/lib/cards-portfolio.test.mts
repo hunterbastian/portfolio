@@ -13,6 +13,7 @@ import {
   encodePublicSrc,
   getCardsHomeBio,
   getCardsHomeLinks,
+  getCardsHomeRecentProjects,
   getPortfolioProjectCards,
 } from './cards-portfolio.ts'
 
@@ -24,19 +25,19 @@ test('public image paths keep their slashes and encode spaces', () => {
   )
 })
 
-test('home links keep the current contact row and add projects', () => {
+test('home links keep the contact row and add X after GitHub', () => {
   assert.deepEqual(getCardsHomeLinks().map((link) => link.label), [
-    'Projects',
     'Start a project',
     'Resume',
     'Email',
     'LinkedIn',
     'GitHub',
+    'X',
     'Studio Alpine',
     'Studio Cala',
   ])
-  assert.equal(getCardsHomeLinks()[0]?.href, '/projects')
-  assert.equal(getCardsHomeLinks()[2]?.href, '/cv')
+  assert.equal(getCardsHomeLinks()[1]?.href, '/cv')
+  assert.equal(getCardsHomeLinks()[5]?.href, 'https://x.com/hunterbastian')
 
   const bio = getCardsHomeBio()
   assert.equal(bio.body, siteConfig.siteDescription)
@@ -94,11 +95,11 @@ test('cards pages use the tuned dark palette and do not follow the device theme'
   assert.ok(cssFolded.includes(CARDS_INK.toLowerCase()))
   assert.ok(cssFolded.includes(CARDS_MUTED.toLowerCase()))
   assert.equal(css.includes('prefers-color-scheme'), false)
-  assert.equal(css.toLowerCase().includes('geist'), false)
+  assert.match(css, /\.cards-signature \{[^}]*font-family: var\(--font-geist-mono\)/)
   assert.match(css, /font-family: "Kuronuri 10"/)
   assert.match(css, /kuronuri-10-latin-400-normal\.woff2/)
   assert.match(css, /kuronuri-10-latin-ext-400-normal\.woff2/)
-  assert.match(css, /\.cards-bio p \{[^}]*font-size: 20px/)
+  assert.match(css, /\.cards-bio p \{[^}]*font-size: 16px/)
   assert.match(css, /\.cards-bio p \{[^}]*font-weight: 600/)
   assert.match(css, /\.cards-bio \{[^}]*text-align: center/)
   assert.equal(css.includes('font-size: 30px'), false)
@@ -106,4 +107,19 @@ test('cards pages use the tuned dark palette and do not follow the device theme'
   assert.ok(layout.includes('path==="/"||path==="/projects"'))
   assert.equal(layout.includes('prefers-color-scheme'), false)
   assert.equal(layout.includes('pl.href="/showcase/"+slugs[hi]+".webp"'), false)
+})
+
+test('home preview shows the three newest case studies by date', () => {
+  const projects = [
+    { slug: 'lumo', frontmatter: { category: 'Mobile Design', date: '2026-03-19', title: 'Lumo' } },
+    { slug: 'rain', frontmatter: { category: 'Film', date: '2026-01-01', title: 'RAIN' } },
+    { slug: 'alpine-01', frontmatter: { category: 'Graphic Design', date: '2026-09-08', title: 'Alpine 01' } },
+    { slug: 'mentalhealth-minisite', frontmatter: { category: 'Web Design', date: '2026-05-05', title: 'Mental Health Mini Site' } },
+  ]
+  const recent = getCardsHomeRecentProjects(projects)
+  assert.deepEqual(recent.map((card) => card.href), [
+    '/projects/alpine-01',
+    '/projects/mentalhealth-minisite',
+    '/projects/lumo',
+  ])
 })

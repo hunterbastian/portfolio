@@ -1,6 +1,7 @@
 import ErrorBoundary from '@/components/ErrorBoundary'
 import CardsHome from '@/components/cards/CardsHome'
 import { getCardsHomeBio } from '@/lib/cards-portfolio'
+import { getAllProjects, getArchivedProjects } from '@/lib/projects'
 import { siteConfig } from '@/lib/site'
 import { getStaticPageMetadata } from '@/lib/site-metadata'
 
@@ -23,7 +24,7 @@ export const revalidate = 60
 export default function HomePage() {
   return (
     <ErrorBoundary>
-      <CardsHome />
+      <CardsHome projects={[...getAllProjects(), ...getArchivedProjects()]} />
     </ErrorBoundary>
   )
 }

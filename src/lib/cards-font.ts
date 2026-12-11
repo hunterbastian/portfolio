@@ -1,10 +1,8 @@
-import { Inter } from 'next/font/google'
+import { GeistMono } from 'geist/font/mono'
+import { GeistSans } from 'geist/font/sans'
 
-/** Cards pages use Inter. The rest of the site keeps its existing faces. */
-export const cardsFont = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  display: 'swap',
-  adjustFontFallback: false,
-  fallback: ['Helvetica Neue', 'Arial', 'sans-serif'],
-})
+/** Cards pages use Geist for everything. The rest of the site keeps its existing faces. */
+export const cardsFont = GeistSans
+
+/** Geist Mono, for the signature and other programmer-flavoured details. */
+export const cardsMonoFont = GeistMono

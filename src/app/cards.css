@@ -246,8 +246,8 @@ html:has(.cards-home) .cards-root {
   color: var(--fg-muted);
   font-size: 15px;
   font-style: normal;
-  font-weight: 600;
-  letter-spacing: -0.025em;
+  font-weight: 450;
+  letter-spacing: -0.012em;
   line-height: 1.3;
   text-align: center;
   text-transform: none !important;
@@ -255,17 +255,22 @@ html:has(.cards-home) .cards-root {
 }
 
 .cards-bio p.cards-bio-lead {
-  margin-bottom: 5px;
+  margin-bottom: 8px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
   color: var(--fg);
 }
 
 @media (min-width: 560px) {
   .cards-bio p {
-    font-size: 19px;
+    font-size: 16px;
+    line-height: 1.45;
   }
 
   .cards-bio p.cards-bio-lead {
-    margin-bottom: 6px;
+    margin-bottom: 10px;
+    font-size: 19px;
+    line-height: 1.3;
   }
 }
 
@@ -590,8 +595,10 @@ html:has(.cards-home) .cards-root {
     gap: 14px;
   }
 
-  .cards-bio p {
+  .cards-bio p,
+  .cards-bio p.cards-bio-lead {
     font-size: 14px;
+    line-height: 1.3;
   }
 
   .cards-glass-tile-meta,
@@ -1162,79 +1169,31 @@ html:has(.cards-root) .email-copy-toast[data-visible='true'] {
   }
 }
 
-/* Homepage header arc: minimal HUD bow with ticks, end caps and a centre notch. */
+/* A single hairline, slightly brighter at the crown. Keep the header footprint. */
 .cards-header-arc {
+  --arc-height: clamp(9px, 1.5vw, 16px);
   display: block;
   width: 100%;
-  height: 16px;
-  margin-top: 16px;
-  overflow: visible;
+  height: var(--arc-height);
+  margin-top: calc(32px - var(--arc-height));
+  color: rgb(201 204 208 / 0.32);
+  mask-image: linear-gradient(to right, transparent, #000 36%, #000 64%, transparent);
 }
 
-.cards-header-arc path,
-.cards-header-arc line {
-  fill: none;
-  vector-effect: non-scaling-stroke;
-  stroke-linecap: round;
-}
-
-.cards-header-arc-line {
-  stroke: rgb(201 204 208 / 0.28);
-  stroke-width: 1px;
-}
-
-.cards-header-arc-glow {
-  stroke: rgb(138 168 194 / 0.1);
-  stroke-width: 3px;
-  filter: blur(2px);
-}
-
-.cards-header-arc-ticks line {
-  stroke: rgb(201 204 208 / 0.4);
-  stroke-width: 1px;
-}
-
-.cards-header-arc-notch {
-  stroke: #8aa8c2;
-  stroke-width: 1px;
-  opacity: 0.8;
-}
-
+/* Reveal the solid curve so the draw always fits the rendered width. */
 @media (prefers-reduced-motion: no-preference) {
-  .cards-header-arc-line,
-  .cards-header-arc-glow {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: cards-arc-draw 1100ms cubic-bezier(0.65, 0, 0.35, 1) 220ms forwards;
-  }
-
-  .cards-header-arc-ticks,
-  .cards-header-arc-notch {
-    opacity: 0;
-    animation: cards-arc-fade 500ms ease-out 900ms forwards;
-  }
-
-  .cards-header-arc-notch {
-    animation-name: cards-arc-notch;
+  .cards-header-arc {
+    animation: cards-arc-draw 1050ms cubic-bezier(0.45, 0, 0.2, 1) 180ms backwards;
   }
 }
 
 @keyframes cards-arc-draw {
-  to { stroke-dashoffset: 0; }
+  from { clip-path: inset(0 50%); }
+  to { clip-path: inset(0); }
 }
 
-@keyframes cards-arc-fade {
-  to { opacity: 1; }
-}
-
-@keyframes cards-arc-notch {
-  to { opacity: 0.8; }
-}
-
-/*
- * Topographic contours behind the homepage: one static 8 KB SVG, very faint,
- * strongest at the edges and fading out behind the text.
- */
+/* Only the lower-left slope of the Lehi map. The second mask lightly
+   dithers the ink itself, leaving the rest of the canvas untouched. */
 .cards-home {
   position: relative;
   isolation: isolate;
@@ -1243,21 +1202,27 @@ html:has(.cards-root) .email-copy-toast[data-visible='true'] {
 .cards-home::before {
   content: "";
   position: fixed;
-  inset: 0;
+  bottom: 0;
+  left: 0;
+  width: min(31vw, 480px);
+  height: min(50vw, 74svh, 770px);
   z-index: -1;
   pointer-events: none;
-  background: url("/topo-lehi.svg") center / cover no-repeat;
-  opacity: 0.15;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, rgb(0 0 0 / 0.45), #000 100%);
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, rgb(0 0 0 / 0.45), #000 100%);
+  background: url("/topo-lehi.svg") 7% bottom / max(240%, 720px) auto no-repeat;
+  opacity: 0.115;
+  mask-image:
+    radial-gradient(ellipse 92% 50% at 8% 50%, #000 10%, rgb(0 0 0 / 0.64) 50%, transparent 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'%3E%3Cpath fill-opacity='.84' d='M0 0h2v2H0z'/%3E%3Cpath d='M0 0h1v1H0zM1 1h1v1H1z'/%3E%3C/svg%3E");
+  mask-size: 100% 100%, 2px 2px;
+  mask-repeat: no-repeat, repeat;
+  mask-composite: intersect;
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (max-width: 899px) {
   .cards-home::before {
-    animation: cards-topo-in 1400ms ease-out both;
+    width: 24vw;
+    height: min(48svh, 420px);
+    background-position: 16% bottom;
+    opacity: 0.09;
   }
-}
-
-@keyframes cards-topo-in {
-  from { opacity: 0; }
 }

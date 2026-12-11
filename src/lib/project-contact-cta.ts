@@ -50,7 +50,6 @@ export type ProjectContactCtaAction =
 
 export interface ProjectContactCtaActionsInput {
   inquiryHref: string
-  personName: string
   projectTitle: string
 }
 
@@ -85,13 +84,13 @@ export function getProjectContactResumeAriaLabel(projectTitle: string) {
   return `View resume after reading ${projectTitle}`
 }
 
-export function getProjectContactEmailAriaLabel(personName: string, projectTitle: string) {
-  return `Email ${personName} about work like ${projectTitle}`
+// WCAG 2.5.3 Label in Name: the accessible name starts with the visible label.
+export function getProjectContactEmailAriaLabel(projectTitle: string) {
+  return `${PROJECT_CONTACT_CTA_COPY.emailLabel} about work like ${projectTitle}`
 }
 
 export function getProjectContactCtaActions({
   inquiryHref,
-  personName,
   projectTitle,
 }: ProjectContactCtaActionsInput): ProjectContactCtaAction[] {
   return [
@@ -107,7 +106,7 @@ export function getProjectContactCtaActions({
     {
       analyticsKind: 'external',
       analyticsTarget: PROJECT_CONTACT_CTA_EMAIL_PLATFORM,
-      ariaLabel: getProjectContactEmailAriaLabel(personName, projectTitle),
+      ariaLabel: getProjectContactEmailAriaLabel(projectTitle),
       href: inquiryHref,
       icon: 'mail',
       label: PROJECT_CONTACT_CTA_COPY.emailLabel,

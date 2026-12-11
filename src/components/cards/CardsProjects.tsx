@@ -72,6 +72,7 @@ export default function CardsProjects({ projects }: { projects: readonly Portfol
                   {card.href && card.external ? (
                     <a className="cards-project-hit" href={card.href} rel={SAFE_BLANK_LINK_REL} target={BLANK_LINK_TARGET}>
                       {body}
+                      <span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   ) : card.href ? (
                     <Link className="cards-project-hit" href={card.href}>

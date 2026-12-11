@@ -11,7 +11,7 @@ export type SectionMarkerKind =
   | 'winter'
 
 export const SECTION_MARKER_BASE_CLASS_NAME =
-  'inline-flex items-center gap-2 font-mono text-[10px] font-normal tracking-[0.06em] uppercase text-muted-foreground/55'
+  'inline-flex items-center gap-2 font-mono text-[10px] font-normal tracking-[0.06em] uppercase text-muted-foreground'
 export const SECTION_MARKER_GLYPH_SIZE = 9
 export const SECTION_MARKER_DEFAULT_KIND: SectionMarkerKind = 'work'
 

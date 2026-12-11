@@ -121,6 +121,12 @@ export default function RootLayout({
         }}
       >
         <DocumentShell />
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[90] focus:rounded focus:bg-card focus:px-3 focus:py-2 focus:text-foreground"
+        >
+          Skip to content
+        </a>
         <div className="site-intro-loader" aria-hidden="true">
           <LoadingIndicator branded />
         </div>
@@ -129,12 +135,6 @@ export default function RootLayout({
             <HoverSoundCue />
             <TopMeta />
             <SmoothScroll>
-              <a
-                href="#main-content"
-                className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-card focus:px-3 focus:py-2 focus:text-foreground"
-              >
-                Skip to content
-              </a>
               <div className="site-shell min-h-screen flex flex-col">
                 <main id="main-content" role="main" className="flex-1 pt-14 sm:pt-16">
                   <PageTransition>{children}</PageTransition>

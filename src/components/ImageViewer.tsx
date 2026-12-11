@@ -20,7 +20,7 @@ export default function ImageViewer({ src, alt, children, className, preview }: 
   return (
     <Modal.Root>
       <Modal.Trigger asChild>
-        <button type="button" className={cn(styles.imageTrigger, className)} aria-label={`Enlarge image: ${title}`}>
+        <button type="button" className={cn(styles.imageTrigger, className)} aria-label={`View image: ${title}`}>
           {children}
           <span className={styles.imageExpand} aria-hidden="true"><Expand size={16} />View</span>
         </button>

@@ -13,8 +13,8 @@
   --fg-muted: #8f8d88;
   --fg-subtle: #6f6d68;
   --line: #34332e;
-  /* Sage green from Tolkien's 1937 dust jacket for The Hobbit. */
-  --link-hover: #94ad84;
+  /* Faded outdoor blue, like a sun-washed Patagonia or Arc'teryx shell. */
+  --link-hover: #8aa8c2;
   /* Brushed aluminium, for labels, hairlines and the signature. */
   --silver: #c9ccd0;
   --silver-dim: #868a90;
@@ -298,9 +298,11 @@ html:has(.cards-home) .cards-root {
     transform 220ms var(--ease-tactile);
 }
 
+/* The middle card is featured: the two either side are a step smaller. */
 .cards-home-work-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr) minmax(0, 0.84fr);
+  align-items: center;
   gap: 8px;
   width: 100%;
   padding: 0;

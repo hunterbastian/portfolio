@@ -187,7 +187,7 @@ html:has(.cards-home) .cards-root {
   flex: 1 1 auto;
   min-height: 0;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   padding-block: clamp(20px, 3.5dvh, 40px) 0;
 }
 
@@ -226,46 +226,52 @@ html:has(.cards-home) .cards-root {
 .cards-home-copy {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: clamp(20px, 3.4dvh, 32px);
+  align-items: flex-start;
+  gap: clamp(22px, 4dvh, 40px);
   width: 100%;
-  max-width: 30rem;
-  text-align: center;
+  max-width: 36rem;
+  text-align: left;
 }
 
 /*
- * Centered display type: the lead sentence in full ink, a hairline of space,
- * then the rest in muted grey.
+ * Left-aligned type: the lead sentence as a headline in full ink, then the
+ * rest as a lighter, airy paragraph in muted grey.
  */
 .cards-bio {
   max-width: none;
-  text-align: center;
+  text-align: left;
 }
 
 .cards-bio p {
   color: var(--fg-muted);
   font-size: 15px;
   font-style: normal;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.3;
-  text-align: center;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.6;
+  text-align: left;
   text-transform: none !important;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .cards-bio p.cards-bio-lead {
-  margin-bottom: 5px;
+  margin-bottom: 14px;
   color: var(--fg);
+  font-size: 21px;
+  font-weight: 550;
+  letter-spacing: -0.03em;
+  line-height: 1.32;
+  text-wrap: balance;
 }
 
 @media (min-width: 560px) {
   .cards-bio p {
-    font-size: 19px;
+    font-size: 17px;
   }
 
   .cards-bio p.cards-bio-lead {
-    margin-bottom: 6px;
+    margin-bottom: 18px;
+    font-size: 28px;
   }
 }
 
@@ -273,7 +279,7 @@ html:has(.cards-home) .cards-root {
 .cards-home-work {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
   width: 100%;
 }
@@ -522,8 +528,8 @@ html:has(.cards-home) .cards-root {
 .cards-nav {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  column-gap: 16px;
+  justify-content: flex-start;
+  column-gap: 18px;
   row-gap: 0;
   max-width: 24rem;
 }
@@ -592,6 +598,12 @@ html:has(.cards-home) .cards-root {
 
   .cards-bio p {
     font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .cards-bio p.cards-bio-lead {
+    margin-bottom: 8px;
+    font-size: 18px;
   }
 
   .cards-glass-tile-meta,
@@ -633,7 +645,7 @@ html:has(.cards-home) .cards-root {
 .cards-signoff {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 6px;
   margin-top: 4px;
 }
@@ -1229,4 +1241,71 @@ html:has(.cards-root) .email-copy-toast[data-visible='true'] {
 
 @keyframes cards-arc-notch {
   to { opacity: 0.8; }
+}
+
+/* Left-aligned homepage: links sit flush left instead of centred in their tap area. */
+.cards-home .cards-nav .cards-text-link {
+  justify-content: flex-start;
+}
+
+/* The header and arc keep their height; the hero gives way below them. */
+.cards-home > .cards-rise:first-child {
+  flex-shrink: 0;
+}
+
+.cards-home .cards-nav {
+  max-width: none;
+}
+
+@media (max-height: 720px) {
+  .cards-home-copy {
+    gap: 16px;
+  }
+
+  .cards-home .cards-bio p {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .cards-home .cards-bio p.cards-bio-lead {
+    margin-bottom: 8px;
+    font-size: 18px;
+    line-height: 1.28;
+  }
+
+  .cards-home .cards-header-arc {
+    margin-top: 8px;
+    height: 16px;
+  }
+}
+
+/* Never let the centred hero spill up into the header on short screens. */
+.cards-home-hero {
+  align-items: safe center;
+}
+
+@media (min-width: 800px) {
+  .cards-home-copy {
+    max-width: 48rem;
+  }
+
+  .cards-home .cards-bio {
+    max-width: 40rem;
+  }
+}
+
+@media (max-height: 600px) {
+  .cards-home-copy {
+    gap: 12px;
+  }
+
+  .cards-home .cards-bio p {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .cards-home .cards-bio p.cards-bio-lead {
+    margin-bottom: 6px;
+    font-size: 16px;
+  }
 }

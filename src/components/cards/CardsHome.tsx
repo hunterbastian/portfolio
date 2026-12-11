@@ -14,6 +14,7 @@ export default function CardsHome() {
     <div className={`cards-root ${cardsFont.className}`}>
       <div className="cards-frame-page cards-home">
         <CardsHeader heading />
+        <div className="cards-header-rule" aria-hidden="true" />
         <div className="cards-home-hero">
           <div className="cards-home-copy">
             <div className="cards-bio">
@@ -52,9 +53,12 @@ export default function CardsHome() {
             )
             })}
             </nav>
-            <p className="cards-signature" aria-hidden="true">
-              Hunter Bastian
-            </p>
+            <div className="cards-signoff">
+              <p className="cards-signature" aria-hidden="true">
+                Hunter Bastian
+              </p>
+              <p className="cards-coords">40.39° N · 111.85° W</p>
+            </div>
           </div>
         </div>
       </div>

@@ -15,6 +15,10 @@
   --line: #34332e;
   /* Sage green from Tolkien's 1937 dust jacket for The Hobbit. */
   --link-hover: #94ad84;
+  /* Brushed aluminium, for labels, hairlines and the signature. */
+  --silver: #c9ccd0;
+  --silver-dim: #868a90;
+  --silver-line: rgb(201 204 208 / 0.14);
   --radius: 10px;
   --ease-tactile: cubic-bezier(0.23, 1, 0.32, 1);
   --dur-hover: 150ms;
@@ -95,7 +99,7 @@
 
 .cards-role {
   margin-top: 2px;
-  color: var(--fg-muted);
+  color: var(--silver-dim);
   font-size: 12px;
   font-weight: 500;
   font-variant-caps: all-small-caps;
@@ -117,7 +121,7 @@
   justify-content: flex-end;
   min-width: 12.5ch;
   min-height: 44px;
-  color: var(--fg-muted);
+  color: var(--silver-dim);
   font-size: 13px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -157,9 +161,9 @@
 .cards-home-hero {
   display: flex;
   flex: 1 0 auto;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  padding-block: 64px;
+  padding-block: 56px 32px;
 }
 
 /*
@@ -224,11 +228,20 @@
 }
 
 .cards-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
+  padding-top: 14px;
+  border-top: 0.5px solid var(--silver-line);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-self: stretch;
+  justify-items: start;
   column-gap: 22px;
-  row-gap: 2px;
+  row-gap: 0;
+}
+
+@media (min-width: 560px) {
+  .cards-nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 /*
@@ -243,9 +256,29 @@
   src: url("/fonts/wynn/wynn-book.woff2") format("woff2");
 }
 
+.cards-signoff {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.cards-coords {
+  color: var(--silver-dim);
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
 .cards-signature {
-  margin-top: 12px;
-  color: var(--fg-muted);
+  color: var(--silver);
+  background: linear-gradient(180deg, #e4e6e9 0%, #b9bdc2 48%, #8d9197 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   font-family: "Wynn", "Kuronuri 10", "Times New Roman", Times, serif;
   font-size: 30px;
   font-weight: 400;
@@ -289,7 +322,7 @@
 .cards-header-rule,
 .cards-rule {
   height: 0.5px;
-  background: var(--line);
+  background: var(--silver-line);
 }
 
 .cards-header-rule {
@@ -465,6 +498,7 @@ html:has(.cards-root) .email-copy-toast[data-visible='true'] {
   }
 
   .cards-home-hero {
+    align-items: center;
     padding-block: 80px;
   }
 }
@@ -625,6 +659,19 @@ html:has(.cards-root) .email-copy-toast[data-visible='true'] {
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
+}
+
+/* Touch screens have no hover, so the sage shows in the underline and on tap. */
+@media (hover: none) {
+  .cards-name-link,
+  .cards-text-link {
+    text-decoration-color: var(--link-hover);
+  }
+
+  .cards-name-link:active,
+  .cards-text-link:active {
+    color: var(--link-hover);
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {

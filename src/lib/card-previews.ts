@@ -16,7 +16,7 @@ const previews: Record<string, Preview> = {
     zoom: 1.24, focus: '74% 0%', aspect: 1.5,
   },
   lumo: { zoom: 1.98, focus: '50% 8%', aspect: 1.5 },
-  'middle-earth-journey': { zoom: 1.8, focus: '50% 30%', aspect: 1.5 },
+  'middle-earth-journey': { zoom: 1.9, focus: '50% 33%', aspect: 1.5 },
   rain: {
     src: '/images/optimized/projects/rain/desktop-dusk.webp',
     zoom: 1.07, focus: '42% 12%', aspect: 16 / 9,

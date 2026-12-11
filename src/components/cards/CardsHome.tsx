@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import Link from 'next/link'
 
 import CardsHeader from '@/components/cards/CardsHeader'
+import HeaderArc from '@/components/cards/HeaderArc'
 import GlassTile from '@/components/cards/GlassTile'
 import EmailCopyLink from '@/components/showcase/EmailCopyLink'
 import {
@@ -29,7 +30,7 @@ export default function CardsHome({ projects }: { projects: readonly PortfolioPr
       <div className="cards-frame-page cards-home">
         <div className="cards-rise" style={rise(0)}>
           <CardsHeader heading />
-          <div className="cards-header-rule" aria-hidden="true" />
+          <HeaderArc />
         </div>
         <div className="cards-home-hero">
           <div className="cards-home-copy">

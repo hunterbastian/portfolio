@@ -4,8 +4,7 @@
 
 ```bash
 # Development
-npm run dev
-npm run dev:turbo
+npm run dev            # use this; dev:turbo is not the supported path
 
 # Build + run
 npm run build
@@ -14,7 +13,8 @@ npm run start
 
 # Quality + checks
 npm run lint
-npm run test:snake
+npx tsc --noEmit
+npm test
 
 # Performance + assets
 npm run performance
@@ -32,9 +32,9 @@ npm run lighthouse
 
 ## Notes
 
-- Node.js >= 18.17.0 (see `package.json`).
+- Node.js 22.14 (see `.nvmrc`).
+- `PRODUCT.md` and `design.md` are the source of truth for brand, audience and design tokens.
 - `npm run lighthouse` expects a server at `http://localhost:3000`.
-- `npm run dev:turbo` is incompatible with JetBrains Mono; use `npm run dev` if that font is enabled.
 
 ## TODO
 

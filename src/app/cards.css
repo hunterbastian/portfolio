@@ -13,8 +13,8 @@
   --fg-muted: #8f8d88;
   --fg-subtle: #6f6d68;
   --line: #34332e;
-  /* Sage green from Tolkien's 1937 dust jacket for The Hobbit. */
-  --link-hover: #94ad84;
+  /* Faded outdoor blue, like a sun-washed Patagonia or Arc'teryx shell. */
+  --link-hover: #8aa8c2;
   /* Brushed aluminium, for labels, hairlines and the signature. */
   --silver: #c9ccd0;
   --silver-dim: #868a90;
@@ -61,12 +61,27 @@
  * the notch height and scrolls.
  */
 .cards-home {
-  height: 100dvh;
+  height: 100svh;
   min-height: 0;
 }
 
 html:has(.cards-home) body {
   padding: 0;
+}
+
+/*
+ * Some mobile browsers (toolbars that float over the page) report a viewport
+ * taller than what is visible, so the page could still scroll. Lock the
+ * document on the homepage: a swipe only bounces, it never moves the page.
+ */
+html:has(.cards-home),
+html:has(.cards-home) body {
+  height: 100%;
+  overflow: hidden;
+}
+
+html:has(.cards-home) .cards-root {
+  min-height: 0;
 }
 
 .cards-header {
@@ -283,9 +298,11 @@ html:has(.cards-home) body {
     transform 220ms var(--ease-tactile);
 }
 
+/* The middle card is featured: the two either side are a step smaller. */
 .cards-home-work-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr) minmax(0, 0.84fr);
+  align-items: center;
   gap: 8px;
   width: 100%;
   padding: 0;
@@ -472,33 +489,6 @@ html:has(.cards-home) body {
   line-height: 1.2;
   text-transform: none !important;
   user-select: none;
-}
-
-/* A terminal caret after the name. */
-.cards-caret {
-  display: inline-block;
-  width: 0.55em;
-  height: 1.05em;
-  margin-left: 3px;
-  background: var(--silver-dim);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .cards-caret {
-    animation: cards-caret-blink 1.1s steps(1, end) infinite;
-  }
-}
-
-@keyframes cards-caret-blink {
-  0%,
-  50% {
-    opacity: 1;
-  }
-
-  50.01%,
-  100% {
-    opacity: 0;
-  }
 }
 
 .cards-text-link {

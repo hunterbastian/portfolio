@@ -55,7 +55,7 @@ export default function CardsHome({ projects }: { projects: readonly PortfolioPr
                 <ul className="cards-home-work-grid">
                   {recent.map((card, index) => (
                     <li key={card.id} className="cards-rise" style={rise(4 + index)}>
-                      <GlassTile card={card} priority={index === 0} sizes="(min-width: 560px) 220px, 34vw" />
+                      <GlassTile card={card} priority={index === 0} slot={index === 1 ? 'center' : 'side'} />
                     </li>
                   ))}
                 </ul>

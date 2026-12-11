@@ -19,7 +19,7 @@ export default function CardsProjects({ projects }: { projects: readonly Portfol
                 card={card}
                 priority={index < 4}
                 showYear
-                sizes="(min-width: 1100px) 340px, 46vw"
+                slot="grid"
               />
             </li>
           ))}
